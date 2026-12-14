@@ -1,0 +1,218 @@
+[
+  {
+    "origin": "rock-1004",
+    "lamp": 32,
+    "mae": 0.00016186684661079198,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "rock-1004",
+    "lamp": 0,
+    "mae": 0.0059912120923399925,
+    "iou": 0.9225806451612903,
+    "analytic": 733,
+    "cycles": 757
+  },
+  {
+    "origin": "rock-1004",
+    "lamp": 4,
+    "mae": 0.011036001145839691,
+    "iou": 0.8528,
+    "analytic": 2839,
+    "cycles": 2951
+  },
+  {
+    "origin": "rock-1004",
+    "lamp": 8,
+    "mae": 0.00596223771572113,
+    "iou": 0.9221635883905013,
+    "analytic": 714,
+    "cycles": 743
+  },
+  {
+    "origin": "rock-1004",
+    "lamp": 12,
+    "mae": 0.009824180975556374,
+    "iou": 0.834192439862543,
+    "analytic": 2067,
+    "cycles": 2203
+  },
+  {
+    "origin": "rock-1004",
+    "lamp": 16,
+    "mae": 0.0017275167629122734,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "rock-1004",
+    "lamp": 20,
+    "mae": 0.0016338800778612494,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "rock-1004",
+    "lamp": 24,
+    "mae": 0.0017301068874076009,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "rock-1004",
+    "lamp": 28,
+    "mae": 0.0017246149946004152,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "groove-2004",
+    "lamp": 32,
+    "mae": 9.222658263752237e-05,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "groove-2004",
+    "lamp": 0,
+    "mae": 0.01570296660065651,
+    "iou": 0.9026243093922652,
+    "analytic": 2652,
+    "cycles": 2858
+  },
+  {
+    "origin": "groove-2004",
+    "lamp": 4,
+    "mae": 0.023945113644003868,
+    "iou": 0.9241135889619766,
+    "analytic": 5769,
+    "cycles": 6224
+  },
+  {
+    "origin": "groove-2004",
+    "lamp": 8,
+    "mae": 0.016545236110687256,
+    "iou": 0.9010566762728146,
+    "analytic": 2854,
+    "cycles": 3083
+  },
+  {
+    "origin": "groove-2004",
+    "lamp": 12,
+    "mae": 0.02453426644206047,
+    "iou": 0.9288749016522423,
+    "analytic": 5913,
+    "cycles": 6345
+  },
+  {
+    "origin": "groove-2004",
+    "lamp": 16,
+    "mae": 0.003525326494127512,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "groove-2004",
+    "lamp": 20,
+    "mae": 0.0035242843441665173,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "groove-2004",
+    "lamp": 24,
+    "mae": 0.00352898589335382,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "groove-2004",
+    "lamp": 28,
+    "mae": 0.003530023153871298,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "noise-3004",
+    "lamp": 32,
+    "mae": 2.8448985176510178e-05,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "noise-3004",
+    "lamp": 0,
+    "mae": 0.0015550705138593912,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "noise-3004",
+    "lamp": 4,
+    "mae": 0.0015730531886219978,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "noise-3004",
+    "lamp": 8,
+    "mae": 0.0016112765297293663,
+    "iou": 0.9107142857142857,
+    "analytic": 107,
+    "cycles": 107
+  },
+  {
+    "origin": "noise-3004",
+    "lamp": 12,
+    "mae": 0.0014447919093072414,
+    "iou": 0.9090909090909091,
+    "analytic": 11,
+    "cycles": 10
+  },
+  {
+    "origin": "noise-3004",
+    "lamp": 16,
+    "mae": 0.0005404591211117804,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "noise-3004",
+    "lamp": 20,
+    "mae": 0.0005430090241134167,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "noise-3004",
+    "lamp": 24,
+    "mae": 0.000524295901414007,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  },
+  {
+    "origin": "noise-3004",
+    "lamp": 28,
+    "mae": 0.0005247296066954732,
+    "iou": null,
+    "analytic": 0,
+    "cycles": 0
+  }
+]

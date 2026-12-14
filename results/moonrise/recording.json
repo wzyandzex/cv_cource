@@ -1,0 +1,48 @@
+{
+  "output": "presentation/moonlit-court.mp4",
+  "sha256": "df3483c80fd671a0f3d9ad570a1a7bf1af286a1a23113de31c65977bd3d28ce7",
+  "inputs": {
+    "demo/index.html": "bd51fd0fe029f39ad67b66d971c2db95dfefea4013d19210daf779ad5c08af8b",
+    "demo/court/app.js": "5a2dc3d739a51d28e01bffe92b4ee92be0603b6834acb80758d4fc3029c47fef",
+    "demo/court/style.css": "d299c870847dac7d9c4d027045ab8539766fce6f94b688b727b0f835735f1c97",
+    "demo/court/assets.js": "302cc1088ac063a7cb92c290bfc37274b69bc43db17622199e2f2a17ad3fc369",
+    "demo/court/vista.js": "1ae0466593073b207559748653f2fac1586a80a236648c79ced43af686284d01"
+  },
+  "video": {
+    "codec_name": "h264",
+    "width": 1600,
+    "height": 900,
+    "r_frame_rate": "30/1",
+    "duration": "60.000000",
+    "nb_frames": "1800",
+    "nb_read_frames": "1800",
+    "side_data_list": [
+      {}
+    ]
+  },
+  "marks": {
+    "entry": 1.767,
+    "bridge": 6.233,
+    "gate": 8.3,
+    "lotus": 13.7,
+    "relit": 17.667,
+    "side0": 22.933,
+    "locate0": 23.467,
+    "detail0": 25.967,
+    "held": 27.167,
+    "proof": 30.167,
+    "side1": 34.3,
+    "normal": 35.7,
+    "locate1": 36.233,
+    "detail1": 38.733,
+    "side2": 43.3,
+    "locate2": 43.833,
+    "detail2": 46.3,
+    "compare": 49.067,
+    "side3": 53.9,
+    "locate3": 54.433,
+    "detail3": 56.8,
+    "noShadow": 58.633,
+    "end": 59.967
+  }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>只许再开一盏灯 · 渡口</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+<script defer src="data.js"></script><script defer src="state.js"></script><script defer src="view.js"></script>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="46" height="46" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="25" cy="25" r="23"/><circle cx="32" cy="15" r="5"/><path d="M4 33 17 14 28 31 35 23 45 34 M9 36h31 M15 40h20"/></svg>
+<div>渡 口<small>LIGHT STUDIES</small></div></div>
+<div class="headtitle">只许再开一盏灯</div>
+<div class="actions"><button id="help">玩法说明</button><button id="full" aria-label="切换全屏"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></button></div>
+</header>
+<main>
+<div id="heading"><div><div id="meta"></div><h1 id="title">哪一幅山水真的有起伏？</h1></div><p id="hint" role="status">正在准备两幅作品…</p></div>
+<div class="stage">
+<div class="pair">
+<figure><div class="frame"><canvas width="1024" height="1024" aria-label="展品 A"></canvas></div><figcaption><b>A</b><span id="aLabel"></span></figcaption></figure>
+<figure><div class="frame"><canvas width="1024" height="1024" aria-label="展品 B"></canvas></div><figcaption><b>B</b><span id="bLabel"></span></figcaption></figure>
+</div>
+<aside>
+<div id="controls">
+<div class="sub"><strong>选择灯位</strong><span id="number"></span></div>
+<div id="dial" role="group" aria-label="32 个灯位，左右键换方向，上下键换仰角">
+<div class="ring outer"></div><div class="ring inner"></div><div class="hand"></div>
+<div id="core"><svg width="33" height="33" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.4" fill="none"><circle cx="16" cy="16" r="7"/><path d="M16 1v5M16 26v5M1 16h5M26 16h5M5 5l4 4M23 23l4 4M5 27l4-4M23 9l4-4"/></svg></div>
+</div>
+<div class="angles"><span>方位 <b id="phi"></b></span><span>仰角 <b id="alt"></b></span></div>
+<button id="confirm" class="primary" disabled>确认开灯 <span>→</span></button>
+</div>
+<div id="answers" hidden><div class="sub">灯位已锁定</div><p id="locked"></p>
+<h2>你认为哪幅是真浮雕？</h2>
+<button data-answer="A">选择 A</button><button data-answer="B">选择 B</button><button data-answer="uncertain">证据不足</button></div>
+<div id="review" hidden>
+<div class="sub">复盘 · 不计成绩</div>
+<div id="recap"></div>
+<div class="tools">
+<button data-mode="full">整幅</button><button data-mode="ridge">山脊</button><button data-mode="river">水纹</button>
+<button data-mode="diff">差值</button><button data-mode="off">关阴影</button><button data-mode="on">开阴影</button>
+<button data-mode="side">侧视与截面</button><button id="explore">自由换灯</button>
+</div>
+<p id="explain"></p><button id="next" class="primary"></button>
+</div>
+<button id="retry" hidden>重新载入</button>
+</aside>
+</div>
+<footer><span>作品 01　/　渡口 · 石膏浅浮雕</span><span id="source">正面光　·　两幅同步曝光</span></footer>
+</main>
+<dialog id="guide"><button id="close" aria-label="关闭">×</button><h2>只许再开一盏灯</h2>
+<p>开场两幅图共用正光参考，四周统一裁去 5%。两件作品中，只有一件表面真的高低起伏。试着找一束能照出区别的光。</p>
+<ol><li>点选或拖动灯盘。外圈是 15° 低角度光，内圈是 35°。右侧为 0°，逆时针增加。</li><li>确认后同时点亮两幅作品，只能看这一次。选择 A、B 或证据不足。</li><li>交卷后可放大细节、查看截面，或自由尝试其他方向。</li></ol>
+<p>键盘可用 Tab 定位灯盘，方向键选灯，回车确认。作答时按 A、B 或空格。</p>
+<button id="start" class="primary">我知道了</button></dialog>
+</body></html>

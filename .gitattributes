@@ -1,0 +1,11 @@
+# Preserve byte hashes in the research freeze and the offline player.
+* -text
+*.blend binary
+*.npz binary
+*.npy binary
+*.glb binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.webp binary
+demo/court/*.js -diff

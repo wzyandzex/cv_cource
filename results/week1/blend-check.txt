@@ -1,0 +1,6 @@
+[('Flat', 4, ['B', 'N']), ('G', 1048576, ['G'])]
+[('B', (1024, 1024), True), ('N', (1024, 1024), True), ('Render Result', (0, 0), False)]
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:33:45)
+Read blend: "E:\2026\12\计算机视觉大作业\scenes\hero.blend"
+
+Blender quit

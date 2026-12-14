@@ -1,0 +1,37 @@
+{
+  "version": "158.0.8127.108",
+  "errors": [],
+  "tests": [
+    {
+      "j": 0,
+      "k": "6",
+      "ai": "12",
+      "markedLights": 32,
+      "result": "答对了　·　甲 是真浮雕"
+    },
+    {
+      "j": 1,
+      "k": "5",
+      "ai": "6",
+      "markedLights": 32,
+      "result": "答对了　·　乙 是真浮雕"
+    },
+    {
+      "j": 2,
+      "k": "22",
+      "ai": "12",
+      "markedLights": 32,
+      "result": "答对了　·　甲 是真浮雕"
+    },
+    {
+      "j": 3,
+      "k": "6",
+      "ai": "12",
+      "markedLights": 0,
+      "result": "答对了　·　证据不足　共 4 / 4 分"
+    }
+  ],
+  "fps": 83,
+  "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "angles": 32
+}

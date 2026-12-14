@@ -1,0 +1,2809 @@
+{
+  "effect_pp": 1.2499999999999998,
+  "ci95_pp": [
+    -0.03472222222222349,
+    3.1597222222222228
+  ],
+  "fixed": 12,
+  "clean": {
+    "random": {
+      "n": 72,
+      "score": 0.7986111111111112,
+      "unsupported_rate": 0.4027777777777778,
+      "decisive_n": 43,
+      "wrong": 0,
+      "decisive_accuracy": 1.0,
+      "latency_ms": [
+        0.4464999947231263,
+        0.7011999929090963
+      ],
+      "fallback_rate": 0.0,
+      "regret": 0.024599766428926105
+    },
+    "side": {
+      "n": 72,
+      "score": 0.875,
+      "unsupported_rate": 0.25,
+      "decisive_n": 54,
+      "wrong": 0,
+      "decisive_accuracy": 1.0,
+      "latency_ms": [
+        0.29290000384207815,
+        0.5075100023532287
+      ],
+      "fallback_rate": 0.0,
+      "regret": 0.012213121495514026
+    },
+    "fixed": {
+      "n": 72,
+      "score": 0.8611111111111112,
+      "unsupported_rate": 0.2777777777777778,
+      "decisive_n": 52,
+      "wrong": 0,
+      "decisive_accuracy": 1.0,
+      "latency_ms": [
+        0.27859999681822956,
+        0.5128650038386696
+      ],
+      "fallback_rate": 0.0,
+      "regret": 0.014828124301170845
+    },
+    "gradient": {
+      "n": 72,
+      "score": 0.875,
+      "unsupported_rate": 0.25,
+      "decisive_n": 54,
+      "wrong": 0,
+      "decisive_accuracy": 1.0,
+      "latency_ms": [
+        7.110700011253357,
+        10.306520000449384
+      ],
+      "fallback_rate": 0.0,
+      "regret": 0.001057595662880326
+    },
+    "mean": {
+      "n": 72,
+      "score": 0.8611111111111112,
+      "unsupported_rate": 0.2777777777777778,
+      "decisive_n": 52,
+      "wrong": 0,
+      "decisive_accuracy": 1.0,
+      "latency_ms": [
+        91.85070000239648,
+        123.67487499577692
+      ],
+      "fallback_rate": 0.0,
+      "regret": 0.0008633189604894215
+    },
+    "positive": {
+      "n": 72,
+      "score": 0.875,
+      "unsupported_rate": 0.25,
+      "decisive_n": 54,
+      "wrong": 0,
+      "decisive_accuracy": 1.0,
+      "latency_ms": [
+        41.97939998994116,
+        54.03743499336998
+      ],
+      "fallback_rate": 0.0,
+      "regret": 0.0015769346492857583
+    }
+  },
+  "main": {
+    "random": {
+      "n": 1440,
+      "score": 0.7402777777777778,
+      "unsupported_rate": 0.5180555555555555,
+      "decisive_n": 694,
+      "wrong": 1,
+      "decisive_accuracy": 0.9985590778097982,
+      "latency_ms": [
+        0.2961000136565417,
+        0.4988500135368667
+      ],
+      "fallback_rate": 0.0,
+      "regret": 0.02255223624005961
+    },
+    "side": {
+      "n": 1440,
+      "score": 0.8225694444444445,
+      "unsupported_rate": 0.35486111111111107,
+      "decisive_n": 929,
+      "wrong": 0,
+      "decisive_accuracy": 1.0,
+      "latency_ms": [
+        0.2903499989770353,
+        0.507404991367366
+      ],
+      "fallback_rate": 0.0,
+      "regret": 0.012213121495514024
+    },
+    "fixed": {
+      "n": 1440,
+      "score": 0.821875,
+      "unsupported_rate": 0.35624999999999996,
+      "decisive_n": 927,
+      "wrong": 0,
+      "decisive_accuracy": 1.0,
+      "latency_ms": [
+        0.29424999956972897,
+        0.519189993792679
+      ],
+      "fallback_rate": 0.0,
+      "regret": 0.014828124301170847
+    },
+    "gradient": {
+      "n": 1440,
+      "score": 0.834375,
+      "unsupported_rate": 0.3284722222222223,
+      "decisive_n": 967,
+      "wrong": 2,
+      "decisive_accuracy": 0.9979317476732161,
+      "latency_ms": [
+        6.946849985979497,
+        10.297360002005007
+      ],
+      "fallback_rate": 0.0,
+      "regret": 0.0010564713106574466
+    },
+    "mean": {
+      "n": 1440,
+      "score": 0.834375,
+      "unsupported_rate": 0.32986111111111116,
+      "decisive_n": 965,
+      "wrong": 1,
+      "decisive_accuracy": 0.9989637305699481,
+      "latency_ms": [
+        92.59494999423623,
+        126.0969599985401
+      ],
+      "fallback_rate": 0.0,
+      "regret": 0.0008637417444906315
+    },
+    "positive": {
+      "n": 1440,
+      "score": 0.834375,
+      "unsupported_rate": 0.32986111111111116,
+      "decisive_n": 965,
+      "wrong": 1,
+      "decisive_accuracy": 0.9989637305699481,
+      "latency_ms": [
+        42.265099997166544,
+        57.384119997732334
+      ],
+      "fallback_rate": 0.0,
+      "regret": 0.001609147877338446
+    }
+  },
+  "by_family": {
+    "rock": {
+      "random": {
+        "n": 480,
+        "score": 0.8385416666666666,
+        "unsupported_rate": 0.32291666666666663,
+        "decisive_n": 325,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29135000659152865,
+          0.47838500177022036
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.015896933131149447
+      },
+      "side": {
+        "n": 480,
+        "score": 0.9020833333333333,
+        "unsupported_rate": 0.1958333333333333,
+        "decisive_n": 386,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2838000073097646,
+          0.5064450117060911
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.012141314957134474
+      },
+      "fixed": {
+        "n": 480,
+        "score": 0.9010416666666666,
+        "unsupported_rate": 0.19791666666666663,
+        "decisive_n": 385,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2852500037988648,
+          0.5007899948395782
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.004906536384758881
+      },
+      "gradient": {
+        "n": 480,
+        "score": 0.928125,
+        "unsupported_rate": 0.14375000000000004,
+        "decisive_n": 411,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.620500003919005,
+          10.242099997412877
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0019904100452617993
+      },
+      "mean": {
+        "n": 480,
+        "score": 0.91875,
+        "unsupported_rate": 0.16249999999999998,
+        "decisive_n": 402,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          96.13695000007283,
+          131.5107549962704
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0010243040414782323
+      },
+      "positive": {
+        "n": 480,
+        "score": 0.9166666666666666,
+        "unsupported_rate": 0.16666666666666663,
+        "decisive_n": 400,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          38.834900013171136,
+          51.08914499578531
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.003135842190294842
+      }
+    },
+    "groove": {
+      "random": {
+        "n": 480,
+        "score": 0.74375,
+        "unsupported_rate": 0.5125,
+        "decisive_n": 234,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29209999775048345,
+          0.508715002797544
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.048019777258862
+      },
+      "side": {
+        "n": 480,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 320,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2846000134013593,
+          0.5276849988149476
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.023534289555539694
+      },
+      "fixed": {
+        "n": 480,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 320,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2857999934349209,
+          0.5169200056116094
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0389630228783988
+      },
+      "gradient": {
+        "n": 480,
+        "score": 0.8322916666666667,
+        "unsupported_rate": 0.33125000000000004,
+        "decisive_n": 321,
+        "wrong": 1,
+        "decisive_accuracy": 0.9968847352024922,
+        "latency_ms": [
+          7.022650010185316,
+          10.013125014666002
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00040390094823209
+      },
+      "mean": {
+        "n": 480,
+        "score": 0.8322916666666667,
+        "unsupported_rate": 0.33125000000000004,
+        "decisive_n": 321,
+        "wrong": 1,
+        "decisive_accuracy": 0.9968847352024922,
+        "latency_ms": [
+          83.67375000671018,
+          108.224355004495
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0009762436194136454
+      },
+      "positive": {
+        "n": 480,
+        "score": 0.8322916666666667,
+        "unsupported_rate": 0.33125000000000004,
+        "decisive_n": 321,
+        "wrong": 1,
+        "decisive_accuracy": 0.9968847352024922,
+        "latency_ms": [
+          42.3158500198042,
+          54.378520011960056
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0009496575909946106
+      }
+    },
+    "noise": {
+      "random": {
+        "n": 480,
+        "score": 0.6385416666666667,
+        "unsupported_rate": 0.71875,
+        "decisive_n": 135,
+        "wrong": 1,
+        "decisive_accuracy": 0.9925925925925926,
+        "latency_ms": [
+          0.30399998649954796,
+          0.4969249974237752
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0037399983301673904
+      },
+      "side": {
+        "n": 480,
+        "score": 0.7322916666666667,
+        "unsupported_rate": 0.5354166666666667,
+        "decisive_n": 223,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29945001006126404,
+          0.4910999836283734
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0009637599738679118
+      },
+      "fixed": {
+        "n": 480,
+        "score": 0.73125,
+        "unsupported_rate": 0.5375,
+        "decisive_n": 222,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.30914999661035836,
+          0.5578699987381696
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0006148136403548572
+      },
+      "gradient": {
+        "n": 480,
+        "score": 0.7427083333333333,
+        "unsupported_rate": 0.5104166666666667,
+        "decisive_n": 235,
+        "wrong": 1,
+        "decisive_accuracy": 0.9957446808510638,
+        "latency_ms": [
+          7.124650001060218,
+          10.589055008313153
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0007751029384784503
+      },
+      "mean": {
+        "n": 480,
+        "score": 0.7520833333333333,
+        "unsupported_rate": 0.49583333333333335,
+        "decisive_n": 242,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          97.9131500062067,
+          129.61001001676772
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0005906775725800169
+      },
+      "positive": {
+        "n": 480,
+        "score": 0.7541666666666667,
+        "unsupported_rate": 0.4916666666666667,
+        "decisive_n": 244,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          45.82805000245571,
+          63.022020005155355
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0007419438507258858
+      }
+    }
+  },
+  "by_depth": {
+    "1": {
+      "random": {
+        "n": 480,
+        "score": 0.53125,
+        "unsupported_rate": 0.9375,
+        "decisive_n": 30,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29779999749735,
+          0.48891499754972756
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00014646707533120612
+      },
+      "side": {
+        "n": 480,
+        "score": 0.56875,
+        "unsupported_rate": 0.8625,
+        "decisive_n": 66,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.28774999373126775,
+          0.470860001223627
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00011191854489958595
+      },
+      "fixed": {
+        "n": 480,
+        "score": 0.5677083333333334,
+        "unsupported_rate": 0.8645833333333334,
+        "decisive_n": 65,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29144997824914753,
+          0.521019980078563
+        ],
+        "fallback_rate": 0.0,
+        "regret": 7.371408652519192e-05
+      },
+      "gradient": {
+        "n": 480,
+        "score": 0.59375,
+        "unsupported_rate": 0.8083333333333333,
+        "decisive_n": 92,
+        "wrong": 1,
+        "decisive_accuracy": 0.9891304347826086,
+        "latency_ms": [
+          6.925150009919889,
+          10.312274991883895
+        ],
+        "fallback_rate": 0.0,
+        "regret": 2.427917969582482e-05
+      },
+      "mean": {
+        "n": 480,
+        "score": 0.584375,
+        "unsupported_rate": 0.8270833333333334,
+        "decisive_n": 83,
+        "wrong": 1,
+        "decisive_accuracy": 0.9879518072289156,
+        "latency_ms": [
+          92.86094999697525,
+          126.27461000229229
+        ],
+        "fallback_rate": 0.0,
+        "regret": 5.0118886659177635e-05
+      },
+      "positive": {
+        "n": 480,
+        "score": 0.5822916666666667,
+        "unsupported_rate": 0.83125,
+        "decisive_n": 81,
+        "wrong": 1,
+        "decisive_accuracy": 0.9876543209876543,
+        "latency_ms": [
+          42.82499999681022,
+          60.141069989185766
+        ],
+        "fallback_rate": 0.0,
+        "regret": 4.3643722890754075e-05
+      }
+    },
+    "3": {
+      "random": {
+        "n": 480,
+        "score": 0.7541666666666667,
+        "unsupported_rate": 0.48750000000000004,
+        "decisive_n": 246,
+        "wrong": 1,
+        "decisive_accuracy": 0.9959349593495935,
+        "latency_ms": [
+          0.2978999982587993,
+          0.5229099944699556
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.016879653616762816
+      },
+      "side": {
+        "n": 480,
+        "score": 0.8989583333333333,
+        "unsupported_rate": 0.20208333333333328,
+        "decisive_n": 383,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29370000993367285,
+          0.5052100037573836
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.009900451101685626
+      },
+      "fixed": {
+        "n": 480,
+        "score": 0.8979166666666667,
+        "unsupported_rate": 0.20416666666666672,
+        "decisive_n": 382,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.28809999639634043,
+          0.531760003650561
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.013370020164712382
+      },
+      "gradient": {
+        "n": 480,
+        "score": 0.909375,
+        "unsupported_rate": 0.17708333333333337,
+        "decisive_n": 395,
+        "wrong": 1,
+        "decisive_accuracy": 0.9974683544303797,
+        "latency_ms": [
+          7.129099991288967,
+          10.301094996975735
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0007203488364769127
+      },
+      "mean": {
+        "n": 480,
+        "score": 0.91875,
+        "unsupported_rate": 0.16249999999999998,
+        "decisive_n": 402,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          93.22814999904949,
+          127.33504498901306
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0008819504384854
+      },
+      "positive": {
+        "n": 480,
+        "score": 0.9208333333333333,
+        "unsupported_rate": 0.15833333333333333,
+        "decisive_n": 404,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          41.60214999865275,
+          55.46597500942879
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0012733006477166195
+      }
+    },
+    "6": {
+      "random": {
+        "n": 480,
+        "score": 0.9354166666666667,
+        "unsupported_rate": 0.12916666666666665,
+        "decisive_n": 418,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29284998890943825,
+          0.49354500224580966
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.050630588028084816
+      },
+      "side": {
+        "n": 480,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 480,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2896999940276146,
+          0.52448000642471
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.026626994839956866
+      },
+      "fixed": {
+        "n": 480,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 480,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.301199994282797,
+          0.4973149741999805
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.031040638652274966
+      },
+      "gradient": {
+        "n": 480,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 480,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.809650003560819,
+          10.182319997693408
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0024247859157996024
+      },
+      "mean": {
+        "n": 480,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 480,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          90.87564999936149,
+          122.28780000878028
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.001659155908327317
+      },
+      "positive": {
+        "n": 480,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 480,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          42.134650007938035,
+          56.24638501467415
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.003510499261407965
+      }
+    }
+  },
+  "by_origin": {
+    "rock-1004": {
+      "random": {
+        "n": 60,
+        "score": 0.775,
+        "unsupported_rate": 0.44999999999999996,
+        "decisive_n": 33,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.26739998429547995,
+          0.36611502000596374
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.013192109988184743
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2562500012572855,
+          0.42190000676782796
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.013688411921481292
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2615000121295452,
+          0.3472749900538474
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.003247995577216565
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.4557500154478475,
+          8.813875002670102
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          96.2854499957757,
+          116.93697999726282
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.003247995577216565
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          42.967350003891625,
+          49.77038500219351
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.003247995577216565
+      }
+    },
+    "rock-1005": {
+      "random": {
+        "n": 60,
+        "score": 0.8833333333333333,
+        "unsupported_rate": 0.23333333333333328,
+        "decisive_n": 46,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2641000028233975,
+          0.4476149944821372
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.021955975053348394
+      },
+      "side": {
+        "n": 60,
+        "score": 0.9833333333333333,
+        "unsupported_rate": 0.033333333333333326,
+        "decisive_n": 58,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.25194999761879444,
+          0.3626049903687089
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.017688298172980683
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8416666666666667,
+        "unsupported_rate": 0.31666666666666665,
+        "decisive_n": 41,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2573500096332282,
+          0.47835498262429593
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0014050721650069587
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.9166666666666666,
+        "unsupported_rate": 0.16666666666666663,
+        "decisive_n": 50,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.311350007308647,
+          8.472309996432159
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00848399919953737
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8416666666666667,
+        "unsupported_rate": 0.31666666666666665,
+        "decisive_n": 41,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          92.72349999810103,
+          107.49905000993749
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0014050721650069587
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          38.569299998926,
+          49.41642998310272
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.008239342320661336
+      }
+    },
+    "rock-1006": {
+      "random": {
+        "n": 60,
+        "score": 0.8666666666666667,
+        "unsupported_rate": 0.2666666666666667,
+        "decisive_n": 44,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.27624999347608536,
+          0.3914350090781227
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.012947804929980218
+      },
+      "side": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.27520000003278255,
+          0.40529000689275546
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.003127216898050582
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8666666666666667,
+        "unsupported_rate": 0.2666666666666667,
+        "decisive_n": 44,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2699499891605228,
+          0.3686300100525841
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.013989071747511735
+      },
+      "gradient": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          5.302199977450073,
+          7.863494991033804
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0001424076628887649
+      },
+      "mean": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          80.27705000131391,
+          95.59519500180613
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0001338787606085081
+      },
+      "positive": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          30.50780002376996,
+          37.85467500129016
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0001253498583282513
+      }
+    },
+    "rock-1007": {
+      "random": {
+        "n": 60,
+        "score": 0.875,
+        "unsupported_rate": 0.25,
+        "decisive_n": 45,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2760499919531867,
+          0.44874500890728086
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.014687312234726389
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8416666666666667,
+        "unsupported_rate": 0.31666666666666665,
+        "decisive_n": 41,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.27279998175799847,
+          0.4248250203090719
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.013161261428076042
+      },
+      "fixed": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.27060000866185874,
+          0.391160006984137
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0020592562091126623
+      },
+      "gradient": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.395500007783994,
+          9.722180002427192
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00026088904050680715
+      },
+      "mean": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          95.24515000521205,
+          125.21391501213657
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00020090575720718134
+      },
+      "positive": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          37.176500001805834,
+          49.365950011997484
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0020592562091126623
+      }
+    },
+    "rock-1008": {
+      "random": {
+        "n": 60,
+        "score": 0.7583333333333333,
+        "unsupported_rate": 0.4833333333333333,
+        "decisive_n": 31,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2986499894177541,
+          0.43635999900288874
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.010146856327444408
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8416666666666667,
+        "unsupported_rate": 0.31666666666666665,
+        "decisive_n": 41,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2906500012613833,
+          0.45552498340839503
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.006340645399453959
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29739999445155263,
+          0.4271250101737675
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.005646131473118676
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8416666666666667,
+        "unsupported_rate": 0.31666666666666665,
+        "decisive_n": 41,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.3713000126881525,
+          9.872569981962442
+        ],
+        "fallback_rate": 0.0,
+        "regret": 7.389273201048569e-05
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          99.07645000203047,
+          131.81982000387507
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0005830421840964131
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          32.222850000835024,
+          46.661355017567985
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.003281927323669284
+      }
+    },
+    "rock-1009": {
+      "random": {
+        "n": 60,
+        "score": 0.9,
+        "unsupported_rate": 0.19999999999999996,
+        "decisive_n": 48,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.32759999157860875,
+          0.47904000239213923
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.021219822167212285
+      },
+      "side": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.34505002258811146,
+          0.6527700112201272
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0178043207168362
+      },
+      "fixed": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.3150999982608482,
+          0.556065006821882
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00011215270534767013
+      },
+      "gradient": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          7.024200021987781,
+          11.38141500705387
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0023525292578592235
+      },
+      "mean": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          100.72470000886824,
+          144.03982499061385
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.002517941355833263
+      },
+      "positive": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          41.00425000069663,
+          63.666230003582314
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.002009017046944556
+      }
+    },
+    "rock-1010": {
+      "random": {
+        "n": 60,
+        "score": 0.8583333333333333,
+        "unsupported_rate": 0.2833333333333333,
+        "decisive_n": 43,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.31060000765137374,
+          0.5693749961210415
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.02138056709228347
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8833333333333333,
+        "unsupported_rate": 0.23333333333333328,
+        "decisive_n": 46,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.31349998607765883,
+          0.4588849973515607
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.021617301826872864
+      },
+      "fixed": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2999499993165955,
+          0.5162099987501279
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0024269797167713416
+      },
+      "gradient": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          7.359750001342036,
+          10.329695013933815
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00460523261954043
+      },
+      "mean": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          106.32209999312181,
+          136.76729001890632
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0
+      },
+      "positive": {
+        "n": 60,
+        "score": 1.0,
+        "unsupported_rate": 0.0,
+        "decisive_n": 60,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          38.18400000454858,
+          49.66877002589172
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00460523261954043
+      }
+    },
+    "rock-1011": {
+      "random": {
+        "n": 60,
+        "score": 0.7916666666666666,
+        "unsupported_rate": 0.41666666666666663,
+        "decisive_n": 35,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.32944999111350626,
+          0.5742799941799602
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.01164501725601569
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.33739999344106764,
+          0.6741400036844423
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.003703063293324173
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.32849998387973756,
+          0.4951100068865341
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.010365631483985442
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          7.976700013387017,
+          11.210039987054186
+        ],
+        "fallback_rate": 0.0,
+        "regret": 4.3298497513160765e-06
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8416666666666667,
+        "unsupported_rate": 0.31666666666666665,
+        "decisive_n": 41,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          105.67594999156427,
+          134.21913501952073
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00010559653185696996
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          45.017300013569184,
+          56.01083501387619
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.001518616566885656
+      }
+    },
+    "groove-2004": {
+      "random": {
+        "n": 60,
+        "score": 0.7416666666666667,
+        "unsupported_rate": 0.5166666666666666,
+        "decisive_n": 29,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2889500028686598,
+          0.5348100021365096
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.029820616455855965
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29009999707341194,
+          0.5253650058875792
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.02764273785800208
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.3009999927598983,
+          0.4588099996908568
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.01041899742489322
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.823850009823218,
+          9.538354989490472
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00181603192237614
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          83.16100000229198,
+          97.66927499440499
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0008264724132915264
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          41.155250000883825,
+          51.11339000577573
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.000666214047477738
+      }
+    },
+    "groove-2005": {
+      "random": {
+        "n": 60,
+        "score": 0.7666666666666667,
+        "unsupported_rate": 0.4666666666666667,
+        "decisive_n": 32,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.305800000205636,
+          0.5162149944226256
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.05233262314797047
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2786499971989542,
+          0.5435150014818646
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.03205191664765265
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29069998709019274,
+          0.5660950031597167
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.02486970002946321
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.963200008613057,
+          9.268114998121744
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          84.76264998898841,
+          106.03954498510574
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.002041327687068483
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          42.82729999977164,
+          54.32914500270271
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0019832408346161286
+      }
+    },
+    "groove-2006": {
+      "random": {
+        "n": 60,
+        "score": 0.7416666666666667,
+        "unsupported_rate": 0.5166666666666666,
+        "decisive_n": 29,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.28490001568570733,
+          0.4624049892299808
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0478321774217447
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.3023500175913796,
+          0.4670599970268083
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.009614443778119871
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.26875000912696123,
+          0.4973149741999805
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.06805941086779584
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.825,
+        "unsupported_rate": 0.31666666666666665,
+        "decisive_n": 41,
+        "wrong": 1,
+        "decisive_accuracy": 0.975609756097561,
+        "latency_ms": [
+          7.07759999204427,
+          9.767825015296694
+        ],
+        "fallback_rate": 0.0,
+        "regret": 3.3484217175823914e-06
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.825,
+        "unsupported_rate": 0.31666666666666665,
+        "decisive_n": 41,
+        "wrong": 1,
+        "decisive_accuracy": 0.975609756097561,
+        "latency_ms": [
+          81.72659999399912,
+          102.50913000054425
+        ],
+        "fallback_rate": 0.0,
+        "regret": 3.013579545824152e-06
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.825,
+        "unsupported_rate": 0.31666666666666665,
+        "decisive_n": 41,
+        "wrong": 1,
+        "decisive_accuracy": 0.975609756097561,
+        "latency_ms": [
+          41.18210000160616,
+          51.233850003336556
+        ],
+        "fallback_rate": 0.0,
+        "regret": 3.211119027969796e-05
+      }
+    },
+    "groove-2007": {
+      "random": {
+        "n": 60,
+        "score": 0.7166666666666667,
+        "unsupported_rate": 0.5666666666666667,
+        "decisive_n": 26,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29939999512862414,
+          0.4734300237032585
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.05597561501106369
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29039999935775995,
+          0.4549299832433461
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.031191595054112006
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.29555000946857035,
+          0.549049986875616
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.03559058210075147
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.884050017106347,
+          10.035459995560814
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00015289627130845676
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          78.42895000067074,
+          98.053784975491
+        ],
+        "fallback_rate": 0.0,
+        "regret": 2.414710374724442e-05
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          40.30505000264384,
+          51.15202501183376
+        ],
+        "fallback_rate": 0.0,
+        "regret": 7.846216358770332e-05
+      }
+    },
+    "groove-2008": {
+      "random": {
+        "n": 60,
+        "score": 0.7833333333333333,
+        "unsupported_rate": 0.43333333333333335,
+        "decisive_n": 34,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2632999821798876,
+          0.5366000114008784
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.05178941166036162
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.255000006291084,
+          0.50334001716692
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.007625402233659827
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2766499965218827,
+          0.4954850053763947
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0716727568844786
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.662999992840923,
+          9.323694997874554
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0011231776753866014
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          81.89985000353772,
+          106.72754500119481
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00012917594348166593
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          42.55199998442549,
+          49.61908999539446
+        ],
+        "fallback_rate": 0.0,
+        "regret": 2.6690661775782933e-05
+      }
+    },
+    "groove-2009": {
+      "random": {
+        "n": 60,
+        "score": 0.7166666666666667,
+        "unsupported_rate": 0.5666666666666667,
+        "decisive_n": 26,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.31114999728742987,
+          0.49362500139977783
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.057380460723126935
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.25510000705253333,
+          0.45767001283820713
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.028634872213697503
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.26640000578481704,
+          0.45115499233361284
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.03690108300791929
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.84944998647552,
+          9.01010998932179
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00013575329506794
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          78.54814999154769,
+          98.69420500326669
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.004767490840207283
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          40.08669998438563,
+          50.17615499091334
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.004770199171654904
+      }
+    },
+    "groove-2010": {
+      "random": {
+        "n": 60,
+        "score": 0.75,
+        "unsupported_rate": 0.5,
+        "decisive_n": 30,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2903499989770353,
+          0.4622650187229737
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.05715437262899502
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.27370000316295773,
+          0.49133999709738385
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.037360428806228675
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2794500032905489,
+          0.534950011933688
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.03907811053173522
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          7.129200006602332,
+          10.007210017647594
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          90.8126499998616,
+          103.71175999898696
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          46.62259999895468,
+          54.47397001116769
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0
+      }
+    },
+    "groove-2011": {
+      "random": {
+        "n": 60,
+        "score": 0.7333333333333333,
+        "unsupported_rate": 0.5333333333333333,
+        "decisive_n": 28,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.33650000113993883,
+          0.6011249977746046
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.03187294102177765
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.32810000993777066,
+          0.6331900163786486
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.014152919852844928
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.30350001179613173,
+          0.4667199973482638
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.025113542180153516
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          7.6994000119157135,
+          11.109169997507705
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          102.63994999695569,
+          120.85210499644744
+        ],
+        "fallback_rate": 0.0,
+        "regret": 1.832138796713581e-05
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          49.4553000171436,
+          57.5643400035915
+        ],
+        "fallback_rate": 0.0,
+        "regret": 4.03426585649289e-05
+      }
+    },
+    "noise-3004": {
+      "random": {
+        "n": 60,
+        "score": 0.5833333333333334,
+        "unsupported_rate": 0.8333333333333334,
+        "decisive_n": 10,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.27779999072663486,
+          0.49004999891621986
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0014429261541410768
+      },
+      "side": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.26420000358484685,
+          0.4615250218193978
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0012517224523111684
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.27304999821353704,
+          0.5212099946220404
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0006735603712417055
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.675,
+        "unsupported_rate": 0.65,
+        "decisive_n": 21,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.895099999383092,
+          9.179090020188594
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0012436570091170587
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.675,
+        "unsupported_rate": 0.65,
+        "decisive_n": 21,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          90.00154999375809,
+          112.23131498700239
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0011536138184783046
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.6916666666666667,
+        "unsupported_rate": 0.6166666666666667,
+        "decisive_n": 23,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          43.258250021608546,
+          53.43506500212242
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0007077401540763665
+      }
+    },
+    "noise-3005": {
+      "random": {
+        "n": 60,
+        "score": 0.6166666666666667,
+        "unsupported_rate": 0.7666666666666666,
+        "decisive_n": 14,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.32595000811852515,
+          0.6966150060179641
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0005543551612457935
+      },
+      "side": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.3495999990263954,
+          0.5911050116992556
+        ],
+        "fallback_rate": 0.0,
+        "regret": 1.992142221709391e-05
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.675,
+        "unsupported_rate": 0.65,
+        "decisive_n": 21,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.33409999741706997,
+          0.6568150041857733
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0003826622332294112
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          8.17020000249613,
+          12.269599984574597
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00029479090620015074
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.675,
+        "unsupported_rate": 0.65,
+        "decisive_n": 21,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          113.07949999172706,
+          153.63476499187522
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00037713032973801217
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          49.714999986463226,
+          65.64442002563737
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00036050527268787977
+      }
+    },
+    "noise-3006": {
+      "random": {
+        "n": 60,
+        "score": 0.7,
+        "unsupported_rate": 0.6,
+        "decisive_n": 24,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2998999989358708,
+          0.4457450108020566
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00427083922930909
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2943500003311783,
+          0.5597150069661438
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0006712269865100428
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.30605000210925937,
+          0.4959200174198486
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0004395672832054512
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.208450009580702,
+          9.250829991651697
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.001422054621694045
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          85.94664999691304,
+          113.35312001028794
+        ],
+        "fallback_rate": 0.0,
+        "regret": 3.366534312724859e-05
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          40.29405002074782,
+          51.12336998136015
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0013407791765369847
+      }
+    },
+    "noise-3007": {
+      "random": {
+        "n": 60,
+        "score": 0.5916666666666667,
+        "unsupported_rate": 0.8166666666666667,
+        "decisive_n": 11,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.30669999250676483,
+          0.4697149866842664
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0035946011632813813
+      },
+      "side": {
+        "n": 60,
+        "score": 0.6916666666666667,
+        "unsupported_rate": 0.6166666666666667,
+        "decisive_n": 23,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.28974999440833926,
+          0.41499000944895664
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0028580489865684257
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.31380000291392207,
+          0.6339400031720287
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0006701212426169292
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.775,
+        "unsupported_rate": 0.44999999999999996,
+        "decisive_n": 33,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          7.0658500044373795,
+          9.761305010761134
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.001655580678442289
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          100.3107500000624,
+          122.29694000561722
+        ],
+        "fallback_rate": 0.0,
+        "regret": 5.353992882083307e-05
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          45.68584999651648,
+          60.57967998640379
+        ],
+        "fallback_rate": 0.0,
+        "regret": 5.086293237979141e-05
+      }
+    },
+    "noise-3008": {
+      "random": {
+        "n": 60,
+        "score": 0.5833333333333334,
+        "unsupported_rate": 0.8,
+        "decisive_n": 12,
+        "wrong": 1,
+        "decisive_accuracy": 0.9166666666666666,
+        "latency_ms": [
+          0.28324998856987804,
+          0.47884000232443186
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0011438416621197634
+      },
+      "side": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2982000005431473,
+          0.45134000247344375
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0009066174157786675
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.675,
+        "unsupported_rate": 0.65,
+        "decisive_n": 21,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.30419998802244663,
+          0.5237199977273121
+        ],
+        "fallback_rate": 0.0,
+        "regret": 2.3386575233687702e-05
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.6583333333333333,
+        "unsupported_rate": 0.65,
+        "decisive_n": 21,
+        "wrong": 1,
+        "decisive_accuracy": 0.9523809523809523,
+        "latency_ms": [
+          7.413150000502355,
+          9.887010017700959
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00056165362463395
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          105.24195000471082,
+          126.81317500537261
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0005369562791111733
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.675,
+        "unsupported_rate": 0.65,
+        "decisive_n": 21,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          48.97709999931976,
+          67.46373501664493
+        ],
+        "fallback_rate": 0.0,
+        "regret": 2.3386575233687702e-05
+      }
+    },
+    "noise-3009": {
+      "random": {
+        "n": 60,
+        "score": 0.7416666666666667,
+        "unsupported_rate": 0.5166666666666666,
+        "decisive_n": 29,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2945999876828864,
+          0.46325500297825783
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.006452529316329943
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.26444999093655497,
+          0.45437499502440915
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.001225269585173578
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.30220000189729035,
+          0.42059998522745434
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00048377742464254976
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.829200006905012,
+          9.960465005133301
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0006440552832231347
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          96.40410001156852,
+          114.46851500804769
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0005277150824426108
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          46.05440000887029,
+          56.285245015169494
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0016295791567067217
+      }
+    },
+    "noise-3010": {
+      "random": {
+        "n": 60,
+        "score": 0.7083333333333334,
+        "unsupported_rate": 0.5833333333333333,
+        "decisive_n": 25,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.31879999733064324,
+          0.4700650126324032
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.010744275880635007
+      },
+      "side": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.32119998650159687,
+          0.48120999272214243
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.32360000477638096,
+          0.4891299977316521
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0022115571778180527
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          8.516500005498528,
+          12.166520018945446
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.00033362460112342624
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          108.15794998779893,
+          149.88652501342582
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0017219961093578669
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.8333333333333334,
+        "unsupported_rate": 0.33333333333333337,
+        "decisive_n": 40,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          51.258849998703226,
+          71.43791999696985
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.001783939977936104
+      }
+    },
+    "noise-3011": {
+      "random": {
+        "n": 60,
+        "score": 0.5833333333333334,
+        "unsupported_rate": 0.8333333333333334,
+        "decisive_n": 10,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.2990500070154667,
+          0.48996499972417945
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0017166180742770659
+      },
+      "side": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.31295001099351794,
+          0.5351949992473237
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0007772729423843182
+      },
+      "fixed": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          0.30590000096708536,
+          0.4778199931024573
+        ],
+        "fallback_rate": 0.0,
+        "regret": 3.387681485107162e-05
+      },
+      "gradient": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          6.619099993258715,
+          10.63365500740474
+        ],
+        "fallback_rate": 0.0,
+        "regret": 4.540678339354899e-05
+      },
+      "mean": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          93.50889999768697,
+          123.84896498551825
+        ],
+        "fallback_rate": 0.0,
+        "regret": 0.0003208036895640859
+      },
+      "positive": {
+        "n": 60,
+        "score": 0.6666666666666666,
+        "unsupported_rate": 0.6666666666666667,
+        "decisive_n": 20,
+        "wrong": 0,
+        "decisive_accuracy": 1.0,
+        "latency_ms": [
+          40.75200000079349,
+          64.40415999968535
+        ],
+        "fallback_rate": 0.0,
+        "regret": 3.875756024955041e-05
+      }
+    }
+  },
+  "paired_pp": {
+    "rock-1004": 0.0,
+    "rock-1005": 0.0,
+    "rock-1006": 13.33333333333333,
+    "rock-1007": 0.0,
+    "rock-1008": 0.0,
+    "rock-1009": 0.0,
+    "rock-1010": 0.0,
+    "rock-1011": 0.8333333333333304,
+    "groove-2004": 0.0,
+    "groove-2005": 0.0,
+    "groove-2006": -0.8333333333333415,
+    "groove-2007": 0.0,
+    "groove-2008": 0.0,
+    "groove-2009": 0.0,
+    "groove-2010": 0.0,
+    "groove-2011": 0.0,
+    "noise-3004": 0.8333333333333415,
+    "noise-3005": 0.0,
+    "noise-3006": 0.0,
+    "noise-3007": 16.666666666666675,
+    "noise-3008": -0.8333333333333415,
+    "noise-3009": 0.0,
+    "noise-3010": 0.0,
+    "noise-3011": 0.0
+  },
+  "cases": [
+    "groove-2006",
+    "noise-3009",
+    "noise-3007"
+  ],
+  "ablation": [
+    0.0,
+    -0.17361111111111188,
+    0.17361111111111144
+  ],
+  "vs_random": [
+    9.409722222222223,
+    7.5694444444444455,
+    11.38888888888889
+  ],
+  "random_expectation": 0.7386176215277778,
+  "best_reference": 0.8496527777777777
+}

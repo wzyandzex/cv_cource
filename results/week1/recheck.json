@@ -1,0 +1,22 @@
+{
+  "first": "rock-1004",
+  "first_sum": 0.0,
+  "first_pp": 0.0,
+  "effect_pp": 1.2499999999999998,
+  "case": {
+    "trial": 612,
+    "origin": "groove-2006",
+    "family": "groove",
+    "depth": 1,
+    "rep": 12,
+    "truth": "A",
+    "seed": 2006,
+    "lamp": 1,
+    "threshold": 0.0001844626385704037,
+    "s": -0.00022083614261797502,
+    "actual_loss": 0.0,
+    "predicted": 0.10678064325552057,
+    "predicted_peak": 0.38291312235554953,
+    "actual_peak": 0.0
+  }
+}
