@@ -17,7 +17,7 @@ rng = random.Random(1204)
 pi = math.pi
 materials = {}
 for key, rgb in dict(wood='753323', dark='352326', gold='c79854', tile='36414b',
-                     stone='899597', grout='323e46', ash='526573', plaster='ddd5b8',
+                     stone='899597', grout='323e46', ash='687782', plaster='ddd5b8',
                      bronze='487067', paper='ffb656', jade='a3ad88').items():
     m = materials[key] = bpy.data.materials.new(key)
     m.use_nodes = True
@@ -124,11 +124,12 @@ def railing(s,y):
     start('Openwork',(x,y,.3))
     for z,w,h,k in [(.1,.22,.2,'ash'),(.24,.17,.074,'stone'),(.58,.17,.07,'stone'),(.66,.24,.098,'ash'),(.72,.22,.035,'stone')]:
         solid(k,(x,y,z),(w,3.82,h))
-    for i in range(13):
-        u = y+(i-6)*.286
-        solid('stone',(x,u,.41),(.114,.046,.3))
-        solid('ash',(x,u+.079,.41),(.092,.104,.046))
-        solid('stone',(x,u+.13,.41),(.116,.05,.133))
+    for i in range(7):
+        u = y+(i-3)*.587
+        solid('ash',(x,u,.41),(.137,.142,.3))
+        for a in (-1,1):
+            for b in (-1,1):
+                solid('stone',(x,u+.087*a,.41+.118*b),(.129,.097,.097),pi/4,'X')
     finish(.005)
 
 
@@ -193,6 +194,16 @@ for i in range(4):
         solid('wood',(s*1.83,y,2.89),(1.11,.116,.101),-s*.54,'Y')
         solid('gold',(s*2.26,y+.127,3.24),(.115,.025,.115),pi/4,'Y')
     finish(.006)
+    start('Frieze',(0,y,2.947))
+    for j in range(-5,6):
+        x = j*.346
+        for a in (-1,1):
+            solid('wood',(x+a*.153,y,3.008),(.024,.058,.173))
+            solid('wood',(x+a*.112,y,2.93),(.105,.058,.024))
+            solid('wood',(x+a*.071,y,2.884),(.024,.058,.116))
+        solid('wood',(x,y,2.839),(.153,.058,.024))
+        solid('bronze',(x,y,3.05),(.076,.049,.076),pi/4,'Y')
+    finish()
     if i == 3:
         start('End bench')
         for h in (.17,.58): solid('ash',(0,y,h),(4.5,.32,.142))

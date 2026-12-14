@@ -15,6 +15,8 @@ export async function vista(scene,time,low){
   mat.color.setRGB(.65,.71,.75)
   const ridge=mesh(scene,geo,mat,0,height*.5-.77,3)
   ridge.scale.x=-1
+  const back=ridge.clone()
+  back.rotation.y=pi;back.position.z=19;scene.add(back)
  })
  const mist=new T.ShaderMaterial({
   uniforms:{time,mask:{value:maps.cloud}},transparent:true,depthWrite:false,side:T.DoubleSide,

@@ -26,7 +26,7 @@ export function hud(game,side,focus){
  document.body.dataset.phase=phase
  const chapter=chapters[level]
  show('home',!learn);show('reset',game.free)
- show('play',learn);show('try',learn)
+ show('play',learn);show('try',learn);show('enter',learn)
  show('dial',choose||review);show('confirm',choose)
  show('answers',phase==='answer');show('review',review)
  show('drag',learn&&!touched)
@@ -36,15 +36,15 @@ export function hud(game,side,focus){
  set('high',light<16?'抬高灯':'放低灯')
  set('guide',game.free?'拖动画面环视　·　滚轮靠近':choose?'← → 换方向　↑ ↓ 调高度':'A 选甲　B 选乙　空格选证据不足')
  set('try',touched?'再换一边':'换边照照')
- set('play',touched?'开始辨真　›':'进入挑战　›')
+ set('play','四关辨真')
  for(let i=0;i<2;i++){
   show('label'+i,!learn)
   set('label'+i,(i?'乙':'甲')+(review?(game.real===i?' · 真浮雕':' · 平面'):''))
  }
  let title,tip
  if(learn){
-  title=touched?'看见山脊背后的影子了吗？':'一盏灯，辨山水真假'
-  tip=touched?'现在试试两幅石刻。你只能再开一盏灯，找出真浮雕。':'先试试真浮雕。把灯拖到右边，留意山影移向哪一侧。'
+  title=touched?'亮处跟着灯走，就一定有起伏吗？':'一盏灯，辨山水真假'
+  tip=touched?'去身后的试灯廊，用同一朵莲花试三次。':'把灯拖到右边，看看山脊背后的影子。'
  }else if(choose){
   title='从哪边照，才能看出真假？'
   tip='箭头从灯的位置指向石刻。点亮后不能换灯。'

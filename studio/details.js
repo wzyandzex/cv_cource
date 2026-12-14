@@ -76,13 +76,13 @@ export function details(scene,p){
    const cap=cyl(g,p.brass,x*s,y,-.611,.057,.026,.057,12);cap.rotation.x=pi/2
   }
   for(let x of [2.85,3.24,3.94,4.23])box(g,shade,x*s,3.72,3.6,.14,.16,8.41)
-  for(let x of [.89,2.71]){
+  for(let x of [2.71]){
    cyl(g,p.wood,x*s,1.93,7.48,.123,3.86,.168)
    cyl(g,p.brass,x*s,.19,7.48,.216,.31)
    cyl(g,p.black,x*s,.061,7.48,.25,.12)
   }
-  lamp(root,p,2.2*s,2.46,7.21,1.25)
-  cyl(g,p.gold,2.2*s,3,7.21,.015,1.1)
+  lamp(root,p,3*s,2.46,7.21,1.25)
+  cyl(g,p.gold,3*s,3,7.21,.015,1.1)
   const back=new T.PointLight(0xff7627,4,4)
   back.position.set(s*2.2,2.34,7.11);scene.add(back)
  }
@@ -93,11 +93,12 @@ export function details(scene,p){
  box(backGate,p.brass,0,3.53,7.49,8.16,.04,1.81)
  for(let i=-39;i<=39;i++){
   const x=i*.105,z=7.81
+  if(Math.abs(x)<2.25)continue
   box(backGate,p.wood,x,1.65,z,.037,3.32,.09)
   if(i%8===0)box(backGate,p.wood,x,1.65,z,.101,3.32,.17)
   if(i%4===0)box(backGate,p.brass,x,2.52,z-.065,.19,.19,.014).rotation.z=pi/4
  }
- for(let y of [.24,.39,.58,2.39,2.67,2.93])box(backGate,p.wood,0,y,7.74,8.52,.059,.142)
+ for(let y of [.24,.39,.58,2.39,2.67,2.93])for(let s of [-1,1])box(backGate,p.wood,3.23*s,y,7.74,1.94,.059,.142)
  for(let i=0;i<28;i++){
   const x=rand()*20-10,z=-4.2-rand()*7.5
   if(Math.abs(x)<1.2)continue

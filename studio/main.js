@@ -10,6 +10,7 @@ import {Game} from './game.js'
 import {hud,focusHud,$} from './ui.js'
 import {FocusView} from './evidence.js'
 import {pier} from './pier.js'
+import {gallery} from './gallery.js'
 import {walker} from './walk.js'
 import {sound} from './sound.js'
 
@@ -38,6 +39,7 @@ async function start(){
  const stageSet=court(scene,p,low)
  const sail=details(scene,p)
  const dock=pier(scene,p,walk,note)
+ const trail=await gallery(scene,p,works[1],walk,cam,note,reduce,()=>{walk.set(false);game.round();update()})
  const stands=[stand(scene,p),stand(scene,p)]
  const focus=new FocusView(),focusAmount={value:0}
  const plates=stands.map(s=>carving(s,works[0],focusAmount))
@@ -135,8 +137,8 @@ async function start(){
  function release(){pointers.clear();drag=false;focus.keyHeld=false}
  window.addEventListener('blur',release)
  $('help').onclick=()=>{release();$('info').showModal()}
- $('reset').onclick=()=>{if(game.mode===4)game.mode=0;reset();if(walk.active)walk.set(true);update()}
- $('walk').onclick=()=>{walk.set(!walk.active);reset();update()}
+ $('reset').onclick=()=>{if(trail.active)trail.close();if(game.mode===4)game.mode=0;reset();if(walk.active)walk.set(true);update()}
+ $('walk').onclick=()=>{if(trail.active){trail.close();return}walk.set(!walk.active);reset();update()}
  $('home').onclick=()=>{game.reset();update()}
  $('try').onclick=()=>cycle(8)
  $('left').onclick=()=>cycle(1);$('right').onclick=()=>cycle(-1)
@@ -174,7 +176,7 @@ async function start(){
   if(game.free&&!walk.active&&game.mode!==4)zoom=clamp(zoom*factor,game.phase==='learn'?.45:.68,1.28)
  }
  canvas.onpointerdown=e=>{
-  if(e.button!==0||game.phase==='answer')return
+  if(trail.active||e.button!==0||game.phase==='answer')return
   canvas.setPointerCapture(e.pointerId)
   const l=screen(moving.position)
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
@@ -225,6 +227,7 @@ async function start(){
   cam.position.lerp(lens,step)
   if(walk.active)walk.frame(dt,aim)
   dock(dt,t,learn)
+  trail.frame($('info').open?0:dt,aim)
   cam.lookAt(aim);cam.updateMatrixWorld()
   stands.forEach((s,i)=>{
    const y=game.phase==='review'?(i===0?yaw:-yaw):0

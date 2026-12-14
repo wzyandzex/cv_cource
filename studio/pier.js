@@ -93,7 +93,7 @@ export function pier(scene,p,walk,note){
  }
  route.onclick=guide;send.onclick=launch
  window.addEventListener('keydown',e=>{
-  if(!walk.active||$('info').open||e.repeat)return
+  if(!walk.active||$('info').open||e.repeat||walk.traveling||walk.position.z>7||!$('study').hidden)return
   if(e.code==='KeyE')arrival?launch():guide()
  })
  return (dt,t,free)=>{
@@ -106,7 +106,7 @@ export function pier(scene,p,walk,note){
   const last=elapsed-(born.at(-1)??-30)
   send.hidden=!arrival||sent>=3||last<1
   send.textContent='放一盏莲灯　'+sent+' / 3'
-  route.hidden=arrival
+  route.hidden=arrival||walk.traveling||p.z>7
   route.textContent=auto?'停下脚步':'沿栈桥去放灯'
   goal.textContent=arrival?(sent===3?'三盏莲灯，送孤舟归岸':last<1?'莲灯已入水':'渡口尽头 · 按 E 放灯'):auto?'正在走向月门 · 移动可随时接手':'WASD 或摇杆移动　·　拖动环视'
   light.position.set(2.2,1.08,arrival?-5.41:-2.85)

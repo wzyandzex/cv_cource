@@ -20,7 +20,15 @@
  </nav>
 </header>
 <main>
- <div id="stroll" hidden><div id="stick"><i></i></div><span id="goal">WASD 或摇杆移动　·　拖动环视</span><button id="route">沿栈桥去放灯</button><button id="launch" hidden>放一盏莲灯</button></div>
+ <div id="stroll" hidden><div id="stick"><i></i></div><span id="goal">WASD 或摇杆移动　·　拖动环视</span><button id="trail">去试灯廊</button><button id="route">沿栈桥去放灯</button><button id="launch" hidden>放一盏莲灯</button></div>
+ <div id="study" hidden>
+  <div id="bay"></div>
+  <div id="probe" hidden></div>
+  <div id="lesson">
+   <div aria-live="polite"><h1 id="question"></h1><p id="cue"></p></div>
+   <div id="tools"><button id="swing">换边照</button><button id="edge">看侧面</button><button id="hint">帮我找</button><button id="unshade">让光穿过</button><button class="main" id="advance">下一盏</button></div>
+  </div>
+ </div>
  <div id="status"></div>
  <div id="label0" class="label" hidden></div><div id="label1" class="label" hidden></div>
  <div id="drag" hidden><i></i><span>拖动这盏灯</span></div>
@@ -31,7 +39,8 @@
   <div id="dial" hidden><button id="left" aria-label="逆时针移灯">‹</button><output id="direction"></output><button id="right" aria-label="顺时针移灯">›</button><button id="high">抬高灯</button></div>
   <div id="actions">
    <button id="try" class="side">换边照照</button>
-   <button id="play" class="main">开始辨真</button>
+   <button id="enter" class="main">探访试灯廊　›</button>
+   <button id="play">四关辨真</button>
    <button id="confirm" class="main" hidden>点亮这一盏</button>
    <div id="answers" hidden><button data-answer="0">甲是真浮雕</button><button data-answer="2">证据不足</button><button data-answer="1">乙是真浮雕</button></div>
    <div id="review" hidden>
@@ -46,7 +55,8 @@
  <form method="dialog"><button class="close" aria-label="关闭">×</button></form>
  <h2>渡口辨真</h2>
  <p>两块石刻，只有一块真的凸起。你能用一盏灯找出它吗？</p>
- <h3>一　先学会看影子</h3>
+ <h3>一　同一朵莲，三种做法</h3>
+ <p>进试灯廊，拖动灯笼或按左右键。第二处转到侧面，第三处点选投影后让光穿过，观察哪片暗部消失。探索不限次数，不计分。按 Esc 退回廊内，WASD 或摇杆可接手行走，走近展品按 E 试灯。</p>
  <p>在庭院拖动灯笼，或用左右键换方向、上下键调高低。拖动背景转动镜头，滚轮或双指缩放。按 R 回正。点“漫游庭院”后，用 WASD 或摇杆走动，拖动环视。沿右手边的木桥走到月门，按 E 放莲灯。也可点「沿栈桥去放灯」自动前往。按 Esc 返回。</p>
  <h3>二　给两块石刻打同一道光</h3>
  <p>盲选时锁定正面。移动灯只预选方向，点亮后不能反悔。按 A 选甲、B 选乙、空格选证据不足。共四关，每关一分。</p>

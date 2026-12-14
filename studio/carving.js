@@ -23,14 +23,14 @@ export async function prepare(i,low){
 }
 export function carving(parent,work,focusAmount){
  const mat=new T.ShaderMaterial({
-  uniforms:{spot:{value:new T.Vector2()},marked:{value:false},focusAmount,wear:{value:maps.patina},stone:{value:maps.rock},field:{value:work.normal},bits:{value:work.mask},dir:{value:new V()},channel:{value:0},bit:{value:1},style:{value:0},mode:{value:0}},
+  uniforms:{spot:{value:new T.Vector2()},marked:{value:false},focusAmount,wear:{value:maps.patina},stone:{value:maps.rock},field:{value:work.normal},bits:{value:work.mask},dir:{value:new V()},printDir:{value:new V().fromArray(COURT.lights[7])},channel:{value:0},bit:{value:1},style:{value:0},mode:{value:0}},
   vertexShader:`
   varying vec2 st;
   void main(){st=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`
   varying vec2 st;
   uniform sampler2D stone,field,bits,wear;
-  uniform vec3 dir;
+  uniform vec3 dir,printDir;
   uniform int channel,style,mode;
   uniform float bit,focusAmount;
   uniform bool marked;
@@ -47,6 +47,11 @@ export function carving(parent,work,focusAmount){
     float lambert=max(0.,dot(n,dir));
     float lit=lambert*(style==0?1.-shadow:1.);
     if(style==2)lit=n.z*dir.z;
+    // Exhibit print holds the entire appearance sampled at the starting lamp.
+    // The study moves only in azimuth so the flat sheet's incidence stays constant.
+    if(style==3){
+      lambert=max(0.,dot(n,printDir));lit=lambert;
+    }
     float grain=texture2D(stone,at).r;
     float edge=1.-smoothstep(.86,.95,radius)*.64;
     vec3 patina=texture2D(wear,at).rgb;
@@ -59,7 +64,7 @@ export function carving(parent,work,focusAmount){
     vec3 amb=vec3(.156,.26,.35)*(.78+.22*n.z);
     vec3 color=clay*(amb+light*lit)*edge;
     if(style!=2 && dir.z<.99){
-      vec3 h=normalize(dir+vec3(0.,0.,1.));
+      vec3 h=normalize((style==3?printDir:dir)+vec3(0.,0.,1.));
       color+=vec3(.66,.45,.2)*pow(max(dot(n,h),0.),22.)*lit*(.38+patina.g);
     }
     if(mode==1)color=style==2?vec3(.5,.5,1.):n*.5+.5;

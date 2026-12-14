@@ -136,5 +136,22 @@ dialog::backdrop{background:#020b12bb;backdrop-filter:blur(6px)}
  body[data-focus] #tip{min-height:2.9em;display:grid;align-items:center;margin-bottom:6px}
 }
 #route,#launch{position:absolute;right:6%;bottom:10%;padding:0 20px;height:45px;border-color:#ebc77d;background:linear-gradient(120deg,#1a252be8,#503521df);color:#ffe3ac}
+#trail{position:absolute;right:6%;bottom:calc(10% + 54px)}
+#study{text-align:center;text-shadow:0 1px 6px black,0 2px 4px black}
+#bay{position:absolute;left:50%;transform:translateX(-50%);top:5%;white-space:nowrap;color:var(--gold);letter-spacing:.16em}
+#lesson{position:absolute;bottom:5%;width:100%}
+#question{font:normal clamp(21px,3.65vh,36px)/1.35 var(--font);margin:0;color:#fff2d4;letter-spacing:.06em;text-wrap:balance}
+#cue{margin:6px auto 15px;width:92%;font-size:clamp(14px,1.93vh,18px);text-wrap:balance}
+#tools{display:flex;justify-content:center;gap:9px}
+#probe{position:absolute;width:33px;height:33px;border-radius:100%;border:2px solid #ffdf90;box-shadow:0 0 0 1px #49210c,0 0 0 1px #49210c inset;transform:translate(-50%,-50%)}
+body[data-bay] .vignette{background:linear-gradient(#010913aa,transparent 23%,transparent 60%,#030e19f5 94%)}
+body[data-bay="2"] canvas{cursor:crosshair}
+@media(max-width:760px){
+ #bay{top:13%}#question{font-size:21px;padding:0 4%}#cue{font-size:14px}
+ #tools{gap:5px;flex-wrap:wrap}#tools button,#tools button.main{padding:0 10px;font-size:13px;min-width:0}
+ body[data-phase=learn] #actions{gap:6px}
+ body[data-phase=learn] #actions button{padding:0 8px;min-width:0}
+}
+@media(max-height:610px){#lesson{bottom:2%}#question{font-size:18px}#cue{font-size:12px;margin:2px auto 6px}#tools button{min-height:32px}#bay{font-size:13px;top:4%}}
 #launch{color:#372008;background:linear-gradient(120deg,#f6ca7c,#fff2cc)}
 @media(max-width:500px){#stroll span{font-size:12px}#stick{width:79px;height:79px}#route,#launch{bottom:11%}}

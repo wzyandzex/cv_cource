@@ -85,6 +85,8 @@ export function lake(scene,time,low){
   }
   geo.computeVertexNormals()
   const w=2+rand()*2
+  // Clear a sightline down the gallery and keep shore rocks outside the walkway.
+  if(-d*Math.cos(a)>7 && Math.abs(d*Math.sin(a))<7.5)continue
   if(Math.cos(a)<.4||Math.abs(Math.sin(a))>.68)mesh(shore,geo,rock,d*Math.sin(a),-h*.47-1,-d*Math.cos(a)).scale.set(w,h,3)
  }
  batch(shore)
