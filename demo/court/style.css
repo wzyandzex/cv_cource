@@ -154,4 +154,21 @@ body[data-bay="2"] canvas{cursor:crosshair}
 }
 @media(max-height:610px){#lesson{bottom:2%}#question{font-size:18px}#cue{font-size:12px;margin:2px auto 6px}#tools button{min-height:32px}#bay{font-size:13px;top:4%}}
 #launch{color:#372008;background:linear-gradient(120deg,#f6ca7c,#fff2cc)}
+#section{position:absolute;top:42%;left:5%;transform:translateY(-50%);width:min(38vw,460px);font-size:15px;background:linear-gradient(110deg,#071b24fa,#102633ea);border-block:1px solid #e2bd7559}
+#section svg{display:block;width:100%}
+#blocker{position:absolute;width:12px;height:12px;transform:translate(-50%,-50%) rotate(45deg);background:#9ef9ee;box-shadow:0 0 0 2px #0a2731,0 0 9px #9ef9ee}
+body[data-cut] #probe{width:17px;height:17px}
+#trace{position:absolute;top:-1px;left:0;border-top:2px dashed var(--gold);transform-origin:0 1px;filter:drop-shadow(0 1px 1px #132220)}
+body[data-shadow=off] #trace{border-top-style:solid}
+#blocker.near{width:6px;height:6px;box-shadow:0 0 0 1px #0a2731}
+body[data-shadow=off] #probe{box-shadow:0 0 8px #ffd88f,0 0 0 1px #49210c inset}
+body[data-cut] canvas{cursor:default}
+@media(max-aspect-ratio:1/1){
+ #section{left:50%;top:12%;transform:translateX(-50%);width:min(89vw,37vh)}
+ body[data-cut] #bay{display:none}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+ #section{left:3%;width:min(42vw,45vh * 2)}
+}
+@media(max-width:365px){#tools button,#tools button.main{padding:0 5px;font-size:12px}}
 @media(max-width:500px){#stroll span{font-size:12px}#stick{width:79px;height:79px}#route,#launch{bottom:11%}}

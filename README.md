@@ -1,13 +1,16 @@
 # 只许再开一盏灯 · 月下渡口
 
-[进入三维庭院](demo/index.html) · [操作录屏](presentation/moonlit-court.mp4) · [离线课堂包](presentation/moonlit-court-classroom.zip) · [玩法和构建说明](docs/courtyard.md)
+[进入三维庭院](demo/index.html) · [试灯廊 Blender 源稿](scenes/gallery.blend) · [玩法和构建说明](docs/courtyard.md) · [版本与恢复](docs/versions.md)
+
+当前为试灯廊探索版。打开庭院后选「探访试灯廊」，在三处展位给同一朵莲换光，看看印好的明暗、法线平面和石刻各自会露出什么破绽。第三处点暗斑，试着让光穿过，再沿剖面找到挡光的花瓣。也可以直接进入原四关。
 
 把灯拖过山脊，看清光影后进入四关辨真。也可选「漫游庭院」，用 WASD 和鼠标探索平台。前三关可「看关键处」，先定位再放大两幅图的对应区域，并按住回看原图。建议在支持 WebGL 2 的浏览器中运行。课堂包请完整解压。若显卡不支持，可直接打开原版实验室。三维演示与首周评测分开。
 
-三维课堂演示录屏为 60 秒无声视频，展现四关与关键处放大。修改场景后可按下列顺序离线试玩、录制并重建课堂包。完整命令和口径见 [课堂说明](docs/courtyard.md)。
+[60 秒录屏](presentation/moonlit-court.mp4)和本机[离线课堂包](presentation/moonlit-court-classroom.zip)保留 V2 的四关与关键处放大，不含新长廊。探索版可直接打开 demo/index.html。下列前两条命令离线试玩，后两条会更新录屏和课堂包。完整命令和口径见 [课堂说明](docs/courtyard.md)。
 
 ~~~powershell
-node tests/courtyard.cjs demo/index.html results/moonrise/source
+node tests/gallery.cjs demo/index.html results/trail/final
+node tests/courtyard.cjs demo/index.html results/trail/court-final
 node studio/record.cjs
 .tools/env/Scripts/python.exe -m studio.pack
 ~~~

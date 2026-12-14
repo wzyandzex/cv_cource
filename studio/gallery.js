@@ -3,7 +3,8 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import binary from '../assets/gallery.glb'
 import {V,group,glow,material,batch,lamp,pi} from './art.js'
 import {carving} from './carving.js'
-import {Study,shadowFinder} from './study.js'
+import {Study,shadowFinder,lightSection,backFacing} from './study.js'
+import {drawSection} from './section.js'
 import {$} from './ui.js'
 
 const styles=[3,1,0]
@@ -36,7 +37,8 @@ export async function gallery(scene,p,work,walk,cam,note,reduce,challenge){
  const s=new Study(),ray=new T.Raycaster(),zero={value:0}
  const canvas=document.createElement('canvas');canvas.width=canvas.height=512
  const ctx=canvas.getContext('2d');ctx.drawImage(work.normal.image,0,0)
- const find=shadowFinder(ctx.getImageData(0,0,512,512).data,work.mask.image.data)
+ const rgb=ctx.getImageData(0,0,512,512).data
+ const find=shadowFinder(rgb,work.mask.image.data,work)
  const exhibits=points.map((v,i)=>{
   const frame=group(root,...v);frame.rotation.y=-Math.sign(v.x)*pi/2
   const mount=group(frame);mount.scale.setScalar(.62)
@@ -67,27 +69,36 @@ export async function gallery(scene,p,work,walk,cam,note,reduce,challenge){
   return new V(2*u-1,2*v-1,h)
  }
  const screen=v=>{const q=v.clone().project(cam);return [(1+q.x)*innerWidth/2,(1-q.y)*innerHeight/2]}
- let near=-1,edge=0,drag=null,approach=0
+ let near=-1,edge=0,drag=null,approach=0,cut=null
+ function section(value){
+  cut=value
+  document.body.toggleAttribute('data-cut',!!cut)
+  $('section').hidden=$('blocker').hidden=$('trace').hidden=!cut
+  if(cut)drawSection(cut,s.through)
+ }
  function show(){
   const i=s.index
   const {plate}=exhibits[i]
-  plate.update(work,i===2,true,s.k,s.through?1:styles[i])
+  plate.update(work,i===2,true,s.k,styles[i],0,s.pin)
   const [x,y,z]=COURT.lights[s.k]
+  section(i===2&&s.edge&&s.pin?lightSection(work,s.pin,[x,y,z]):null)
   destination.set(.85*x,.85*y,.85*z)
   const text=(id,value)=>$(id).textContent=value
   document.body.dataset.bay=i
   document.body.dataset.lamp=s.k
-  document.body.dataset.shadow=s.through?'off':s.pin?'found':s.miss?'miss':'on'
+  document.body.dataset.shadow=s.back?(s.through?'back-lit':'back'):s.through?'off':s.pin?'found':s.miss?'miss':'on'
   text('bay','试灯廊　·　'+['壹','贰','叁'][i]+'　'+names[i])
   if(s.done)s.seen.add(i)
   $('advance').hidden=!s.done
-  $('edge').hidden=i===0||!s.moved&&i===1||i===2&&!s.verified
-  $('hint').hidden=i!==2||!!s.pin||s.edge
-  $('unshade').hidden=!s.pin||s.edge
+  $('edge').hidden=i===0||!s.moved&&i===1||i===2&&(!s.pin||!s.verified)
+  $('hint').hidden=i!==2||!!s.pin&&!s.back&&!cut
+  text('hint',cut?'试试背光处':s.previous?'回看投影':s.back?'找投影':'帮我找')
+  $('unshade').hidden=!s.pin
+  $('unshade').setAttribute('aria-pressed',String(s.through))
   $('swing').hidden=s.edge
   text('advance',i===2?'去辨真　›':'往下一盏　›')
   text('unshade',s.through?'恢复遮挡':'让光穿过')
-  text('edge',s.edge?'回正面':'看侧面')
+  text('edge',s.edge?'回正面':i===2?'看光路':'看侧面')
   let title,cue
   if(i===0){
    title=s.moved?'灯已换边，花纹还在原处':'灯移到右边，亮处会跟着走吗？'
@@ -98,12 +109,21 @@ export async function gallery(scene,p,work,walk,cam,note,reduce,challenge){
   }else{
    title=s.verified?(s.through?'这片暗处亮了起来':'花瓣挡住了照向下一层的光'):s.pin?'如果光能穿过花瓣，这里会变亮吗？':'哪一片暗处是上层花瓣投下的影子？'
    if(s.miss)title='这里看不出明显的投影'
-   else if(s.verified&&!s.pin)title='换了方向，影子落在哪里？'
-   cue=s.edge?'这次能沿着花瓣看到真正的起伏。':s.verified&&s.pin?'切换遮挡，对比同一个位置。只看随光变化的明暗，还不足以证明起伏。':s.pin?'保持灯位不动，点「让光穿过」，看金圈里的变化。':s.miss?'这里没有明显的投影。朝向背光也会暗，再找找花瓣下缘。':'点一下你怀疑的影子。也可以移灯，观察暗处如何移动。'
+   else if(s.seen.has(i)&&!s.pin)title='再找一处花瓣投下的影子'
+   cue=s.verified?'只有金圈内切换了遮挡。点「看光路」，找出挡光的花瓣。':s.pin?'保持灯位不动，点「让光穿过」，看金圈里的变化。':s.miss?'背对灯的地方也会暗。再找找花瓣下缘。':'点一下你怀疑的影子。也可以移灯，观察暗处如何移动。'
+  }
+  if(s.back){
+   title=s.through?'光能穿过，圈心却还是暗的':'这处也暗，去掉遮挡会亮吗？'
+   cue=s.through?'这小片石面背对灯，去掉遮挡也收不到直射光。':'点「让光穿过」，盯住金圈正中。'
+  }
+  if(cut){
+   title=s.through?'让光穿过，金圈里就亮了':'光先碰到青色菱形处的凸起'
+   cue=s.through?'剖面从左侧入光。点「恢复遮挡」，看哪一段光路会断开。':'虚线表示被截住的光。试试让它穿过，照到金圈。'
   }
   text('question',title);text('cue',cue)
  }
  function close(){
+  section(null)
   if(s.active)exhibits[s.index].plate.update(work,s.index===2,true,s.k,styles[s.index])
   s.open(-1);walk.study(false);drag=null;hand.visible=false
   for(const key of ['bay','lamp','shadow'])delete document.body.dataset[key]
@@ -126,7 +146,10 @@ export async function gallery(scene,p,work,walk,cam,note,reduce,challenge){
   s.turn(k);show();note(300+k*9,.23,.018)
  }
  function select(uv){
-  s.test(find(s.k,COURT.lights[s.k],uv));show();note(s.pin?660:196)
+  const dir=COURT.lights[s.k]
+  const point=find(s.k,dir,uv)
+  const back=!point&&uv?backFacing(rgb,dir,uv):null
+  s.test(point||back,!!back);show();note(s.pin?660:196)
  }
  $('enter').onclick=()=>visit(0)
  $('trail').onclick=()=>{
@@ -137,7 +160,12 @@ export async function gallery(scene,p,work,walk,cam,note,reduce,challenge){
  $('advance').onclick=()=>{if(s.index===2){close();challenge()}else visit(s.index+1)}
  $('swing').onclick=()=>turn((s.k+8)%16)
  $('edge').onclick=()=>{s.side();show()}
- $('hint').onclick=()=>select(null)
+ $('hint').onclick=()=>{
+  if(s.previous)s.resume()
+  else if(cut)s.compare(backFacing(rgb,COURT.lights[s.k],null,work.mask.image.data,s.k))
+  else return select(null)
+  show()
+ }
  $('unshade').onclick=()=>{s.toggle();show();note(s.through?784:392)}
  window.addEventListener('keydown',e=>{
   if(!walk.active||$('info').open||e.altKey||e.ctrlKey||e.metaKey)return
@@ -162,7 +190,7 @@ export async function gallery(scene,p,work,walk,cam,note,reduce,challenge){
  })
  view.addEventListener('pointerup',e=>{
   if(drag?.id!==e.pointerId)return
-  const pick=!drag.moved&&s.index===2&&!s.through&&!s.edge
+  const pick=!drag.moved&&s.index===2&&(!s.through||s.back)&&!s.edge
   drag=null
   if(!pick)return
   ray.setFromCamera({x:e.clientX*2/innerWidth-1,y:1-e.clientY*2/innerHeight},cam)
@@ -189,11 +217,18 @@ export async function gallery(scene,p,work,walk,cam,note,reduce,challenge){
   edge+=((s.edge?1:0)-edge)*step
   approach=reduce?1:Math.min(1,approach+dt*2.2)
   const mix=approach**2*(3-2*approach)
-  const a=edge*1.33,d=1.94
+  const portrait=cam.aspect<=1
+  const a=edge*(s.index===2?.89:1.33),d=1.94
   const fov=2*Math.atan(Math.max(innerHeight<520?1.32:1.04,1.14/cam.aspect)/d)*180/pi
   if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
   eye.set(Math.sin(a)*d,.06,Math.cos(a)*d);frame.localToWorld(eye)
   target.copy(points[s.index]);target.y-=innerHeight<520?.18:.14
+  if(s.index===2){
+   // Translate the view parallel to the plate so the diagram clears the carving.
+   const offset=new V(1,0,0).applyQuaternion(frame.quaternion)
+   if(portrait)target.y+=edge*.22
+   else target.addScaledVector(offset,-edge*Math.min(.97,cam.aspect*.54))
+  }
   cam.position.lerp(eye,mix);aim.lerp(target,mix)
   hand.position.lerp(destination,step);hand.getWorldPosition(glowLight.position)
   glowLight.position.x*=.91
@@ -202,12 +237,24 @@ export async function gallery(scene,p,work,walk,cam,note,reduce,challenge){
  function mark(){
   if(!s.active)return
   const {plate}=exhibits[s.index]
-  $('probe').hidden=!s.pin||s.edge
+  $('probe').hidden=!s.pin
   if(!$('probe').hidden){
    const [u,v]=s.pin
    const q=plate.o.localToWorld(pinLocation(u,v))
    const [x,y]=screen(q)
    $('probe').style.left=x+'px';$('probe').style.top=y+'px'
+   // gl_FragCoord uses drawing-buffer pixels and a bottom-left origin.
+   const scale=view.height/innerHeight
+   if(s.through)plate.aperture.set(x*view.width/innerWidth,view.height-y*scale,(cut?8:16)*scale)
+   if(cut){
+    const [a,b]=screen(plate.o.localToWorld(pinLocation(...cut.uv)))
+    $('blocker').style.left=a+'px';$('blocker').style.top=b+'px'
+    const length=Math.hypot(x-a,y-b)
+    const trace=$('trace')
+    trace.style.transform='translate('+a+'px,'+b+'px) rotate('+Math.atan2(y-b,x-a)+'rad)'
+    trace.style.width=Math.max(0,length-9)+'px'
+    $('blocker').classList.toggle('near',length<20)
+   }
   }
  }
  return {frame,mark,close,get active(){return s.active}}

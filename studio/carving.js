@@ -19,7 +19,9 @@ export async function prepare(i,low){
   return geo
  }
  const flat=surface(false),solid=surface(true),grid=surface(true,42)
- return {focus:evidence(normal,mask.image.data,i===0),normal,mask,flat,solid,grid,dispose(){for(let a of [normal,mask,flat,solid,grid])a.dispose()}}
+ return {focus:evidence(normal,mask.image.data,i===0),normal,mask,flat,solid,grid,
+  heights:i===1?h:null,depth:asset.depth,
+  dispose(){for(let a of [normal,mask,flat,solid,grid])a.dispose()}}
 }
 export function carving(parent,work,focusAmount){
  const mat=new T.ShaderMaterial({
@@ -31,6 +33,7 @@ export function carving(parent,work,focusAmount){
   varying vec2 st;
   uniform sampler2D stone,field,bits,wear;
   uniform vec3 dir,printDir;
+  uniform vec3 aperture;
   uniform int channel,style,mode;
   uniform float bit,focusAmount;
   uniform bool marked;
@@ -44,6 +47,12 @@ export function carving(parent,work,focusAmount){
     vec4 bytes=texture2D(bits,at);
     float shadow=mod(floor(floor(255.*bytes[channel]+.5)/bit),2.);
     if(dir.z>.999)shadow=0.;
+    // The study removes occlusion only inside the on-screen probe.
+    if(aperture.z>0.){
+      // Cap the footprint in texture space too, especially on small screens.
+      float r=max(distance(gl_FragCoord.xy,aperture.xy)/aperture.z,distance(st,spot)*512./12.);
+      shadow*=smoothstep(.78,1.,r);
+    }
     float lambert=max(0.,dot(n,dir));
     float lit=lambert*(style==0?1.-shadow:1.);
     if(style==2)lit=n.z*dir.z;
@@ -86,7 +95,10 @@ export function carving(parent,work,focusAmount){
  })
  const o=mesh(parent,work.solid,mat,0,0,.004)
  o.castShadow=false
- return {o,update(work,real,view,lamp,style,mode=0,point=null){
+ const aperture=new V()
+ mat.uniforms.aperture={value:aperture}
+ return {o,aperture,update(work,real,view,lamp,style,mode=0,point=null){
+   aperture.set(0,0,0)
    o.geometry=real&&view&&mode!==4?(mode===3?work.grid:work.solid):work.flat
    const u=mat.uniforms
    u.field.value=work.normal;u.bits.value=work.mask

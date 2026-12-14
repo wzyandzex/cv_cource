@@ -38,3 +38,13 @@ python -m presentation.classroom 生成 presentation/one-more-light-classroom.zi
 重录 presentation/moonlit-court.mp4。录制清单 results/moonrise/recording.json 中的应用源文件 SHA-256 全部与当前文件相符。成片 SHA-256 为 df3483c80fd671a0f3d9ad570a1a7bf1af286a1a23113de31c65977bd3d28ce7。FFprobe 核验 H.264、1600 × 900、30 fps、1800 帧、60 秒，无音轨。抽查庭院、四关、先定位后放大、按住回看及第四关均可见。最终课堂 ZIP 经 CRC 与逐文件比较，包含相同视频、更新后的说明和页面文件，共 248 个文件，大小 110,978,886 字节，SHA-256 为 09559b040d490d5e94a18b83d8d72972b69118551d278b191468641d95f09143。解压页面断网浏览器试玩通过，包内影片实际播放至片尾，报告 60 秒、1600 × 900。元数据写入 results/courtyard/package.json。
 
 本轮重新运行 14 项 Python 测试和 4 项 Node 状态测试，全部通过。尚未在真实手机及课堂设备测试。
+
+### 2026-12-15 · 试灯廊探索分支
+
+用户已授权初始化 Git，原首周无 Git 的记录仅适用于当时。main 和 v2.0.0 保留在 f01d7d0。后续工作在 explore/light-trail，体验确认前不合并。入口 demo/index.html，建筑源稿 scenes/gallery.blend，导出和试玩步骤见 docs/courtyard.md。原 V2 影片、录制清单与课堂 ZIP 保持原版。
+
+三处试灯依次观察固定明暗、法线平面和实际遮挡。石上莲可选暗斑，局部移除遮挡，再沿光线查看等比例剖面。青色菱形标示来光首先碰到的凸起，金圈标示原选点。可在同一灯位切换到背光对照并返回，换灯会清除旧验证。阶段目标是让体验者自己发现随光改变的明暗不足以证明几何起伏。
+
+本机 Blender 打开场景，核对 GLB 内三个锚点的位置。离线 Chrome 试玩见 results/trail/final，含 99 张截图及 angles.json。对 16 个方向分别核对投影和背光圈心的截图变化、周围像素与双标记间距。四关、漫游、栈桥、放灯和无 WebGL 回退复测见 results/trail/court-final/check.json。14 项 Python 测试、9 项 Node 测试和首周冻结校验通过。截图和试玩记录留在本机，可用测试命令重新生成。
+
+仍需真实设备和首次接触者试玩。重点观察玩家会不会自己发现背光对照、能否在不看提示时说明暗处的成因，以及离开导览后能否自主找到展位。下一轮可依据这些观察改进廊内的空间引导。

@@ -7,6 +7,7 @@ from pathlib import Path
 import random
 import bpy
 import bmesh
+from mathutils import noise as terrain
 from mathutils import Vector, Matrix
 
 root = Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ rng = random.Random(1204)
 pi = math.pi
 materials = {}
 for key, rgb in dict(wood='753323', dark='352326', gold='c79854', tile='36414b',
-                     stone='899597', grout='323e46', ash='687782', plaster='ddd5b8',
+                     stone='849295', grout='323e46', ash='76848b', plaster='ddd5b8',
                      bronze='487067', paper='ffb656', jade='a3ad88').items():
     m = materials[key] = bpy.data.materials.new(key)
     m.use_nodes = True
@@ -165,13 +166,27 @@ def screen(s,y):
         solid('wood',(x,y+u,1.58),(.2,.132,3.16))
     for h in (.32,2.8):
         solid('dark',(x-.074*s,y,h),(.09,2.49,.12))
-    for u in (-1,1):
-        for i in range(6):
-            t = y+u*(1.37+i*.092)
-            solid('dark',(x,t,1.76),(.068,.028,2.18))
-        for h in (.93,1.13,2.02,2.49,2.64):
-            solid('wood',(x,y+1.61*u,h),(.071,.61,.036))
     finish(.006)
+    # Return rails and an open double diamond between flanking grilles.
+    for u in (-1,1):
+        mid = y+1.6*u
+        start('Lattice',(x,mid,1.8))
+        for sign in (-1,1):
+            solid('wood',(x,mid+sign*.286,1.84),(.078,.046,2.22))
+        for h in (.77,1.4,2.22,2.91):
+            solid('wood',(x,mid,h),(.083,.57,.048))
+        for h in (.86,1.31,2.31,2.82):
+            solid('dark',(x,mid,h),(.052,.55,.022))
+        for j in range(-2,3):
+            for h,span in [(1.085,.58),(2.56,.64)]:
+                solid('dark',(x,mid+.095*j,h),(.036,.019,span))
+        for sign in (-1,1):
+            solid('dark',(x,mid+sign*.192,1.81),(.048,.023,.78))
+            for k in (-1,1):
+                for r in (.19,.12):
+                    solid('wood',(x,mid+sign*r/2,1.81+k*r/2),(.052,r*math.sqrt(2),.024),-sign*k*pi/4,'X')
+                solid('wood',(x,mid+sign*.04,1.81+k*.267),(.044,.022,.227))
+        finish()
     start('Halo',(x,y,1.56))
     for r,t,k in [(1.04,.038,'wood'),(.989,.009,'gold'),(.951,.016,'bronze')]:
         ring(k,(s*2.18,y,1.56),'X',r,t,96)
@@ -347,18 +362,38 @@ link(bump.outputs[0],bs.inputs['Normal'])
 start('Water')
 solid('Water',(0,-12,-.41),(260,260,.06))
 finish()
-for j in range(3):
-    start('Hills')
-    bm = meshes['ash'] = bmesh.new()
-    for i in range(55):
-        a = 2*pi*i/55
-        radius = 19+j*14+rng.random()*4
-        h = 1.7+rng.random()*(3+j*3)
-        pos = (radius*math.sin(a),-12+radius*math.cos(a),-h*.72)
-        transform = Matrix.Translation(pos) @ Matrix.Diagonal((4+j*2,4+j*2,h*1.4,1))
-        rock = bmesh.ops.create_icosphere(bm,subdivisions=3,radius=1,matrix=transform)
-        for v in rock['verts']:
-            v.co.z += .25*math.sin(v.co.x*2+v.co.y*4)+.14*math.cos(v.co.y*9)
+# Three continuous folded slopes, with a saddle framed by the last bay.
+for j, tint in enumerate([(.013,.04,.06),(.033,.084,.131),(.065,.136,.232)]):
+    start('Ridge')
+    key = 'Distance '+str(j+1)
+    mat = materials[key] = bpy.data.materials.new(key)
+    mat.use_nodes=True
+    shader = mat.node_tree.nodes['Principled BSDF']
+    shader.inputs['Base Color'].default_value = (*tint,1)
+    shader.inputs['Emission Color'].default_value = (*tint,1)
+    shader.inputs['Emission Strength'].default_value = .74
+    bm = meshes[key] = bmesh.new()
+    rows = []
+    count = 720
+    for i in range(count):
+        a = 2*pi*i/count-pi
+        ux,uy = math.sin(a),math.cos(a)
+        def noise(f, z):
+            return terrain.noise(Vector((ux*f,uy*f,z+12*j)),noise_basis='PERLIN_ORIGINAL')
+        saddle = 1-(.92-.24*j)*math.exp(-((a-.05)/.26)**2)
+        peak = .85+sum(w*noise(f,1) for w,f in [(1,6),(.55,15),(.27,35),(.13,86),(.07,175)])
+        height = .22+saddle*(1.8+4.35*j)*max(.12,peak)
+        radius = 24+17*j+3.4*noise(5,3)
+        row = []
+        for k in range(14):
+            t = k/13
+            r = radius+(t-1)*(6+2*j)+1.3*noise(33,t)+.34*noise(96,3*t)
+            h = -.65+(height+.65)*t**1.32+.22*noise(49,5*t)
+            row.append(bm.verts.new((r*ux,-12-r*uy,h)))
+        rows.append(row)
+    for i in range(count):
+        for k in range(1,14):
+            bm.faces.new((rows[i-1][k-1],rows[i][k-1],rows[i][k],rows[i-1][k])).smooth=True
     finish()
 cam = add('Gallery view',bpy.data.cameras.new('Visitor'),(.34,-6.5,1.56))
 cam.data.lens=22

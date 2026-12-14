@@ -2,6 +2,17 @@
 
 完整解压后，用支持 WebGL 2 的浏览器打开 demo/index.html。右上角可打开声音，或通过问号切换流畅画质。切换画质和刷新都会重置本轮。没有三维加速时可直接打开 demo/lab.html。presentation/moonlit-court.mp4 是 60 秒的无声操作录屏，展示庭院、移灯、四关、看关键处与回看原图。原版研究影片仍是 presentation/one-more-light.mp4。
 
+## 先去试灯廊
+
+在探索版首页进入试灯廊，或漫游时沿临水长廊走近莲花，按 E 试灯。途中可以拖动视角或移动接手，按 Esc 退回廊内。三处展位共用一朵莲、16 个方位和 15° 仰角，换灯不限次数，不消耗四关的补光机会。
+
+1. 在「纸上莲」把灯拖到右侧，注意莲心四周的亮边仍留在原处。纸上的明暗取自起始灯位。
+2. 到「镜中莲」重复动作。亮边换了方向。点「看侧面」，沿铜框确认表面是平的。每个位置的法线记录朝向，足以模拟随光变化的亮度。
+3. 到「石上莲」先猜一处投影，点暗斑或用「帮我找」。点「让光穿过」只在金圈附近模拟取消遮挡，保留原来灯位、几何和法线。观察圈心变化，再点「看光路」。青色菱形表示光从灯那边来时首先遇到的凸起。剖面统一从左侧入光，虚线表示被挡住的路径。换灯或重新点选后需要重新验证。
+4. 点「试试背光处」，在原灯位再试一次。背对灯的表面即使移除遮挡也收不到直射光。「回看投影」可恢复之前的选点和剖面，再去辨真。若要自己找另一处，回正面并恢复遮挡后点选。
+
+剖面用网页原有的 512 × 512 高度数据和遮挡采样规则重建，横纵等比例。石刻上的两个标记投到当前显示网格，流畅画质的网格较粗。局部穿透是为核对原因设计的演示，不是石材透光模拟。V2 录屏和原课堂包只演示下方的庭院与四关。
+
 ## 怎样带大家看
 
 1. 先把左侧灯笼拖到右侧，请大家盯住山脊后方的暗部。拖背景转动视角，滚轮或双指缩放。也可以选「漫游庭院」，用 WASD 或摇杆在近处的临水平台上走动。拖动环视，Esc 返回。
@@ -11,13 +22,21 @@
 
 ## 口径和边界
 
-庭院是风格化的互动教学场景。山水取自原始高度场，教学第一关的最大高度调至画幅宽的 9.9%。莲花和楼阁由程序生成。远山和天空使用着色器，临水平台、楼阁、舟、石刻和树木采用三维网格。漫游范围限于平台。
+庭院是风格化的互动教学场景。山水取自原始高度场，教学第一关的最大高度调至画幅宽的 9.9%。莲花和楼阁由程序生成。远山和天空使用着色器，临水平台、楼阁、舟、石刻和树木采用三维网格。漫游可从平台走到栈桥、月门和三开间试灯廊。
 
 展品光照独立于环境装饰光。浏览器根据法线和灯向量实时计算明暗，使用从 512 × 512 高度场离线计算的 32 组遮挡掩码。庭院和揭晓使用起伏网格，盲选通过正面平面显示同一坐标系下的两幅着色结果，排除透视泄题。两边共享灯向量，按 16 个方位和 15°、35° 两档仰角选灯。算法回放用原选灯器从各关正光图预先选灯，未读取玩家选择。游戏内没有测量算法准确率。课题实证以原版实验报告为准，游戏分数和增强模型不进入首周结果。
 
 ## 维护与来源
 
 场景、美术生成、交互和测试代码由 Codex 按项目需求制作，含 Three.js 0.174.0 及其示例模块，许可见 demo/court/Three-License.txt。音效用 Web Audio 合成。原有模型与实验归属见 docs/ai-use.md 和 docs/sources.md。原版 60 秒研究影片保留在项目 presentation 目录中，与本页 60 秒操作录屏用途不同。
+
+试灯廊建筑保存在 scenes/gallery.blend。修改时保留 Lotus0、Lotus1、Lotus2 三个空物体作为展位锚点。06 号集合供 Blender 内预览，网页另用实时石刻和庭院环境。编辑源稿并保存后，可在根目录运行下列命令更新 assets/gallery.glb 和离线页面。scenes/gallery.py 会重建并覆盖源稿，手工编辑后只运行导出脚本即可。
+
+~~~powershell
+$bl='.tools/portable/blender-4.5.17-windows-x64/blender.exe'
+& $bl -b scenes/gallery.blend --python-exit-code 1 -P scenes/export_gallery.py
+node studio/build.cjs
+~~~
 
 开发机在项目根目录执行以下命令。运行成品无需安装开发工具。
 
@@ -27,8 +46,9 @@ npm install --prefix .tools/browser --ignore-scripts playwright-core@1.55.0
 $env:NUMBA_CACHE_DIR="$PWD/.tools/cache/numba"
 .tools/env/Scripts/python.exe -m studio.assets
 node studio/build.cjs
-node --test tests/court-state.mjs
-node tests/courtyard.cjs demo/index.html results/moonrise/source
+node --test tests/court-state.mjs tests/state.test.cjs tests/study.mjs
+node tests/gallery.cjs demo/index.html results/trail/final
+node tests/courtyard.cjs demo/index.html results/trail/court-final
 node studio/record.cjs
 .tools/env/Scripts/python.exe -m studio.pack
 ~~~
