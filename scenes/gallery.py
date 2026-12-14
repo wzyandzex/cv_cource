@@ -27,6 +27,30 @@ for key, rgb in dict(wood='753323', dark='352326', gold='c79854', tile='36414b',
     bs.inputs['Roughness'].default_value = .36 if key in ('bronze','gold','wood') else .72
     if key in ('bronze','gold'):
         bs.inputs['Metallic'].default_value = .53
+    if key in ('ash','stone','plaster','wood','tile','dark','bronze'):
+        nodes = m.node_tree.nodes
+        link = m.node_tree.links.new
+        coord = nodes.new('ShaderNodeTexCoord')
+        scale = nodes.new('ShaderNodeVectorMath')
+        noise = nodes.new('ShaderNodeTexNoise')
+        ramp = nodes.new('ShaderNodeValToRGB')
+        bump = nodes.new('ShaderNodeBump')
+        coord.location, scale.location, noise.location = (-1100,0),(-900,0),(-690,0)
+        ramp.location, bump.location = (-416,300),(-412,-70)
+        scale.operation = 'MULTIPLY'
+        scale.inputs[1].default_value = (6,6,.4) if key in ('wood','dark') else (1,1,1)
+        noise.inputs['Scale'].default_value = 12 if key!='plaster' else 58
+        noise.inputs['Detail'].default_value = 5
+        for elem,k in zip(ramp.color_ramp.elements,(.52,1.19)):
+            elem.color = tuple(k*v for v in m.diffuse_color[:3])+(1,)
+        bump.inputs['Strength'].default_value = .26
+        bump.inputs['Distance'].default_value = .003
+        link(coord.outputs['Object'],scale.inputs[0])
+        link(scale.outputs[0],noise.inputs[0])
+        link(noise.outputs[0],ramp.inputs[0])
+        link(ramp.outputs[0],bs.inputs['Base Color'])
+        link(noise.outputs[0],bump.inputs['Height'])
+        link(bump.outputs[0],bs.inputs['Normal'])
     if key == 'paper':
         bs.inputs['Emission Color'].default_value = m.diffuse_color
         bs.inputs['Emission Strength'].default_value = 3.5
@@ -236,7 +260,8 @@ for i in range(4):
     anchor.rotation_euler = (pi/2,0,-side*pi/2)
 
 layer = collection('06 | Blender study only')
-work = json.loads((root/'demo/court/assets.js').read_text().split('=',1)[1].rstrip(';\r\n'))['works'][1]
+assets = json.loads((root/'demo/court/assets.js').read_text().split('=',1)[1].rstrip(';\r\n'))
+work = assets['works'][1]
 height = array('H',base64.b64decode(work['height']))
 for i in range(3):
     anchor = bpy.data.objects['Lotus'+str(i)]
@@ -271,24 +296,80 @@ for i in range(3):
         img.image = bpy.data.images.load(str(path),check_existing=True)
         img.image.colorspace_settings.name = 'Non-Color'
         img.image.pack()
-        img.location = (-720,220)
+        img.location = (-1100,220)
         shader = tree.nodes['Principled BSDF']
-        node = tree.nodes.new('ShaderNodeNormalMap' if i else 'ShaderNodeSeparateXYZ')
-        node.location = (-412,220)
-        tree.links.new(img.outputs[0],node.inputs['Color' if i else 0])
-        tree.links.new(node.outputs[0 if i else 2],shader.inputs['Normal' if i else 'Base Color'])
+        link = tree.links.new
+        if i:
+            normal = tree.nodes.new('ShaderNodeNormalMap')
+            normal.location = (-412,220)
+            link(img.outputs[0],normal.inputs['Color'])
+            link(normal.outputs[0],shader.inputs['Normal'])
+        else:
+            # Flatten the reference illumination into the albedo of the print.
+            decode = tree.nodes.new('ShaderNodeVectorMath')
+            decode.operation = 'MULTIPLY_ADD'
+            decode.inputs[1].default_value = (2,2,2)
+            decode.inputs[2].default_value = (-1,-1,-1)
+            dot = tree.nodes.new('ShaderNodeVectorMath')
+            dot.operation = 'DOT_PRODUCT'
+            dot.inputs[1].default_value = assets['lights'][7]
+            ramp = tree.nodes.new('ShaderNodeValToRGB')
+            ramp.color_ramp.elements[0].color = (.056,.09,.077,1)
+            ramp.color_ramp.elements[1].color = (.78,.69,.48,1)
+            decode.location,dot.location,ramp.location = (-830,220),(-615,220),(-390,220)
+            link(img.outputs[0],decode.inputs[0])
+            link(decode.outputs[0],dot.inputs[0])
+            link(dot.outputs['Value'],ramp.inputs[0])
+            link(ramp.outputs[0],shader.inputs['Base Color'])
 
 for i in range(3):
     for s in (-1,1):
         data = bpy.data.lights.new('Lantern','POINT')
         data.energy, data.color, data.shadow_soft_size = 68, (1,.44,.16), .33
         add('Lamp',data,(s*1.48,-8.1-4*i,2.32))
+# Water and layered stone islets provide context for the Blender camera.
+water = materials['Water'] = bpy.data.materials.new('Water')
+water.use_nodes = True
+bs = water.node_tree.nodes.get('Principled BSDF')
+bs.inputs['Base Color'].default_value = (.009,.048,.067,1)
+bs.inputs['Metallic'].default_value = .65
+bs.inputs['Roughness'].default_value = .19
+noise = water.node_tree.nodes.new('ShaderNodeTexNoise')
+coord = water.node_tree.nodes.new('ShaderNodeTexCoord')
+bump = water.node_tree.nodes.new('ShaderNodeBump')
+coord.location,noise.location,bump.location = (-920,0),(-710,0),(-405,0)
+noise.inputs['Scale'].default_value=2.6
+bump.inputs['Distance'].default_value=.025
+link=water.node_tree.links.new
+link(coord.outputs['Object'],noise.inputs[0])
+link(noise.outputs[0],bump.inputs['Height'])
+link(bump.outputs[0],bs.inputs['Normal'])
+start('Water')
+solid('Water',(0,-12,-.41),(260,260,.06))
+finish()
+for j in range(3):
+    start('Hills')
+    bm = meshes['ash'] = bmesh.new()
+    for i in range(55):
+        a = 2*pi*i/55
+        radius = 19+j*14+rng.random()*4
+        h = 1.7+rng.random()*(3+j*3)
+        pos = (radius*math.sin(a),-12+radius*math.cos(a),-h*.72)
+        transform = Matrix.Translation(pos) @ Matrix.Diagonal((4+j*2,4+j*2,h*1.4,1))
+        rock = bmesh.ops.create_icosphere(bm,subdivisions=3,radius=1,matrix=transform)
+        for v in rock['verts']:
+            v.co.z += .25*math.sin(v.co.x*2+v.co.y*4)+.14*math.cos(v.co.y*9)
+    finish()
 cam = add('Gallery view',bpy.data.cameras.new('Visitor'),(.34,-6.5,1.56))
 cam.data.lens=22
 cam.rotation_euler = (Vector((0,-13,1.47))-cam.location).to_track_quat('-Z','Y').to_euler()
 scene.camera=cam
 scene.world=bpy.data.worlds.new('Evening')
-scene.world.color=(.09,.155,.27)
+scene.world.color=(.085,.163,.32)
+moon = bpy.data.lights.new('Moon rim','SUN')
+moon.color,moon.energy,moon.angle=(.43,.68,1),1.25,.17
+add('Moon rim',moon).rotation_euler=(.68,.98,.34)
+scene.render.film_transparent=False
 scene.render.engine='CYCLES'
 scene.cycles.samples=16
 scene.render.resolution_x,scene.render.resolution_y=1440,900

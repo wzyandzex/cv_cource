@@ -228,7 +228,7 @@ async function start(){
   if(walk.active)walk.frame(dt,aim)
   dock(dt,t,learn)
   trail.frame($('info').open?0:dt,aim)
-  cam.lookAt(aim);cam.updateMatrixWorld()
+  cam.lookAt(aim);cam.updateMatrixWorld();trail.mark()
   stands.forEach((s,i)=>{
    const y=game.phase==='review'?(i===0?yaw:-yaw):0
    s.rotation.y=game.free?T.MathUtils.lerp(s.rotation.y,y,step):0

@@ -9,7 +9,11 @@ for i in range(3):
 bpy.ops.object.select_all(action='DESELECT')
 for collection in bpy.context.scene.collection.children:
     if collection.name.startswith('06 |'): continue
-    for obj in collection.all_objects: obj.select_set(True)
+    for obj in collection.all_objects:
+        obj.select_set(True)
+# Keep detailed procedural Cycles shaders in the source. The browser assigns materials by name.
+for mat in bpy.data.materials:
+    mat.use_nodes=False
 bpy.ops.export_scene.gltf(filepath=str(root/'assets/gallery.glb'),use_selection=True,
                           export_apply=True,export_format='GLB',export_texcoords=False,
                           export_tangents=False,export_animations=False)

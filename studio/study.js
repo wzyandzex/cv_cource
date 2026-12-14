@@ -42,7 +42,7 @@ export function shadowFinder(rgb,bits){
     const a=rgb[j]-127.5,b=rgb[j+1]-127.5,c=rgb[j+2]-127.5
     const energy=(a*dir[0]+b*dir[1]+c*dir[2])/Math.sqrt(a*a+b*b+c*c)
     if(energy<.15)continue
-    const score=energy/(1+dist*(uv?.16:.000022))
+    const score=energy/(1+dist*(uv ? .16 : .000022))
     if(score>best){best=score;point=[(x+.5)/512,1-(y+.5)/512]}
    }
   }

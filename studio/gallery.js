@@ -91,14 +91,15 @@ export async function gallery(scene,p,work,walk,cam,note,reduce,challenge){
   let title,cue
   if(i===0){
    title=s.moved?'灯已换边，花纹还在原处':'灯移到右边，亮处会跟着走吗？'
-   cue=s.moved?'明暗已经印在纸上。下一朵看起来一样，也会留在原地吗？':'向右拖动灯笼，盯住花心周围的亮边。'
+   cue=s.moved?'明暗已经印在纸上。下一朵的亮边也会留在原地吗？':'向右拖动灯笼，盯住花心周围的亮边。'
   }else if(i===1){
    title=s.done?'会随光变化的平面':s.moved?'亮边换了方向，花瓣真的凸起来了吗？':'还是这朵莲，再把灯移到右边'
    cue=s.done?'平板上记录着花瓣各处的朝向，叫作法线。移灯时，亮边也会跟着动。':s.moved?'转到侧面，沿着铜框看花瓣的轮廓。':'盯住刚才的亮边，这次会有什么不同？'
   }else{
    title=s.verified?(s.through?'这片暗处亮了起来':'花瓣挡住了照向下一层的光'):s.pin?'如果光能穿过花瓣，这里会变亮吗？':'哪一片暗处是上层花瓣投下的影子？'
-   if(s.miss)title='这片暗处没有被别的花瓣明显遮住'
-   cue=s.edge?'这次能沿着花瓣看到真正的起伏。':s.verified?'切换遮挡，对比同一个位置。只看随光变化的明暗，还不足以证明起伏。':s.pin?'保持灯位不动，点「让光穿过」，看金圈里的变化。':s.miss?'这里没有明显的投影。朝向背光也会暗，再找找花瓣下缘。':'点一下你怀疑的影子。也可以移灯，观察暗处如何移动。'
+   if(s.miss)title='这里看不出明显的投影'
+   else if(s.verified&&!s.pin)title='换了方向，影子落在哪里？'
+   cue=s.edge?'这次能沿着花瓣看到真正的起伏。':s.verified&&s.pin?'切换遮挡，对比同一个位置。只看随光变化的明暗，还不足以证明起伏。':s.pin?'保持灯位不动，点「让光穿过」，看金圈里的变化。':s.miss?'这里没有明显的投影。朝向背光也会暗，再找找花瓣下缘。':'点一下你怀疑的影子。也可以移灯，观察暗处如何移动。'
   }
   text('question',title);text('cue',cue)
  }
@@ -177,18 +178,18 @@ export async function gallery(scene,p,work,walk,cam,note,reduce,challenge){
   fill.position.set(0,2.32,clamp(z+2,8,18))
   hand.visible=s.active&&!s.edge
   if(!s.active){
-   glowLight.position.set(0,2.26,clamp(z-1,8,17))
+   glowLight.position.set(0,2.26,clamp(z-1,8,17));glowLight.intensity=6
    $('trail').hidden=z<.74||walk.guided
    $('trail').textContent=walk.traveling?'停下脚步':near!==-1?'试灯 · '+names[near]:'去试灯廊'
    if(walk.traveling||z>7)$('goal').textContent=walk.traveling?'沿廊去试灯　·　移动可接手':near!==-1?'按 E 试灯　·　拖动环视':'走近莲花，在灯下观察'
    return
   }
-  const {frame,plate}=exhibits[s.index]
+  const {frame}=exhibits[s.index]
   const step=reduce?1:1-Math.exp(-dt*9)
   edge+=((s.edge?1:0)-edge)*step
   approach=reduce?1:Math.min(1,approach+dt*2.2)
   const mix=approach**2*(3-2*approach)
-  const a=edge*1.15,d=1.94
+  const a=edge*1.33,d=1.94
   const fov=2*Math.atan(Math.max(innerHeight<520?1.32:1.04,1.14/cam.aspect)/d)*180/pi
   if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}
   eye.set(Math.sin(a)*d,.06,Math.cos(a)*d);frame.localToWorld(eye)
@@ -196,6 +197,11 @@ export async function gallery(scene,p,work,walk,cam,note,reduce,challenge){
   cam.position.lerp(eye,mix);aim.lerp(target,mix)
   hand.position.lerp(destination,step);hand.getWorldPosition(glowLight.position)
   glowLight.position.x*=.91
+  glowLight.intensity=2.4-1.85*edge
+ }
+ function mark(){
+  if(!s.active)return
+  const {plate}=exhibits[s.index]
   $('probe').hidden=!s.pin||s.edge
   if(!$('probe').hidden){
    const [u,v]=s.pin
@@ -204,5 +210,5 @@ export async function gallery(scene,p,work,walk,cam,note,reduce,challenge){
    $('probe').style.left=x+'px';$('probe').style.top=y+'px'
   }
  }
- return {frame,close,get active(){return s.active}}
+ return {frame,mark,close,get active(){return s.active}}
 }
